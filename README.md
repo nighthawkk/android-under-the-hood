@@ -7,7 +7,8 @@ An interactive **3D exploded atlas** in three companion volumes teaching **Andro
 ### Unified Series Hub & Shareable Kits
 - **Series Hub (Bookshelf, Global Search & Role Tracks):** https://nighthawkk.github.io/android-under-the-hood/hub/
 - **5-Slide LinkedIn Cheat-Sheet Carousel PDF:** https://nighthawkk.github.io/android-under-the-hood/downloads/android-under-the-hood-linkedin-carousel.pdf
-- **Full Interactive Demo Video (`.webm`):** https://nighthawkk.github.io/android-under-the-hood/downloads/android-under-the-hood-demo.webm
+- **60 fps Pure Manga Demo Video (`.mp4`):** https://nighthawkk.github.io/android-under-the-hood/downloads/android-under-the-hood-demo.mp4
+- **60 fps Demo Video (`.webm`):** https://nighthawkk.github.io/android-under-the-hood/downloads/android-under-the-hood-demo.webm
 
 ### Vol. 01 — Android Internals Atlas
 - **Live Site (Vol. 01):** https://nighthawkk.github.io/android-under-the-hood/
