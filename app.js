@@ -312,7 +312,8 @@
     "layer-hw": -220
   };
 
-  const STORAGE_KEY = "android_manga_3d_progress_v1";
+  const VOL = DATA.volumeConfig || {};
+  const STORAGE_KEY = VOL.storageKey || "android_manga_3d_progress_v1";
 
   function loadPersistedState() {
     try {
@@ -630,7 +631,7 @@
   }
 
   /* ---------- Sumi-Ink (Manga) & Vibrant Comic (Color 3D) SVG Mini Icons ---------- */
-  function getMangaModuleIcon(id) {
+  function getMangaModuleIcon(id, iconKey) {
     const isColor = state.visualTheme === "color";
     const stroke = 'stroke="#0D0D0D" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"';
     const spot = isColor ? "#FF595E" : "var(--spot)";
@@ -667,9 +668,15 @@
       "stack-hw-soc": `<rect x="5" y="5" width="12" height="12" fill="${cCyan}" ${stroke}/><rect x="8.5" y="8.5" width="5" height="5" fill="${isColor ? "#1E293B" : spot}"/><line x1="8" y1="2" x2="8" y2="5" ${stroke}/><line x1="14" y1="2" x2="14" y2="5" ${stroke}/><line x1="8" y1="17" x2="8" y2="20" ${stroke}/><line x1="14" y1="17" x2="14" y2="20" ${stroke}/>`,
       "stack-hw-mem": `<rect x="3" y="6" width="16" height="10" fill="${cGreen}" ${stroke}/><rect x="6" y="9" width="3.5" height="4" fill="${cDark}"/><rect x="12.5" y="9" width="3.5" height="4" fill="${cDark}"/>`,
       "stack-hw-io": `<rect x="6" y="2" width="10" height="18" rx="2" fill="${cCyan}" ${stroke}/><circle cx="11" cy="11" r="2.2" fill="${tone}" ${stroke}/>`,
-      "stack-hw-comms": `<circle cx="11" cy="15" r="2" fill="${cBlue}"/><path d="M7 11.5 Q11 7.5 15 11.5" fill="none" stroke="${cTeal}" stroke-width="2" stroke-linecap="round"/><path d="M4.5 8.5 Q11 2.5 17.5 8.5" fill="none" stroke="${spot}" stroke-width="2.1" stroke-linecap="round"/>`
+      "stack-hw-comms": `<circle cx="11" cy="15" r="2" fill="${cBlue}"/><path d="M7 11.5 Q11 7.5 15 11.5" fill="none" stroke="${cTeal}" stroke-width="2" stroke-linecap="round"/><path d="M4.5 8.5 Q11 2.5 17.5 8.5" fill="none" stroke="${spot}" stroke-width="2.1" stroke-linecap="round"/>`,
+      "sec-shield": `<path d="M11 2 L18 5 V11 C18 15.5 14.5 18.5 11 20 C7.5 18.5 4 15.5 4 11 V5 Z" fill="${spot}" ${stroke}/><circle cx="11" cy="10.5" r="2.6" fill="#FFFFFF" ${stroke}/>`,
+      "sec-key": `<circle cx="8" cy="11" r="4" fill="${tone}" ${stroke}/><line x1="12" y1="11" x2="19" y2="11" ${stroke}/><line x1="16" y1="11" x2="16" y2="14.5" ${stroke}/><line x1="19" y1="11" x2="19" y2="14.5" ${stroke}/>`,
+      "sec-bug": `<ellipse cx="11" cy="12" rx="4.5" ry="5.5" fill="${spot}" ${stroke}/><circle cx="11" cy="5.5" r="2" fill="${cDark}" ${stroke}/><line x1="4" y1="9" x2="7" y2="10" ${stroke}/><line x1="18" y1="9" x2="15" y2="10" ${stroke}/><line x1="4" y1="14" x2="7" y2="13.5" ${stroke}/><line x1="18" y1="14" x2="15" y2="13.5" ${stroke}/>`,
+      "sec-hook": `<circle cx="11" cy="5.5" r="2.5" fill="${cCyan}" ${stroke}/><path d="M11 8 V14 A3.5 3.5 0 0 1 4.5 14" fill="none" stroke="${spot}" stroke-width="2.4" stroke-linecap="round"/>`,
+      "sec-radar": `<circle cx="11" cy="11" r="8" fill="${isColor ? "#DBEAFE" : "#FFFFFF"}" ${stroke}/><circle cx="11" cy="11" r="4" fill="none" stroke="${cBlue}" stroke-width="1.5"/><line x1="11" y1="11" x2="16.5" y2="6.5" stroke="${spot}" stroke-width="2.2" stroke-linecap="round"/>`,
+      "sec-vault": `<rect x="3" y="4" width="16" height="14" rx="2" fill="${cDark}" ${stroke}/><circle cx="11" cy="11" r="4" fill="${tone}" ${stroke}/><circle cx="11" cy="11" r="1.4" fill="${cDark}"/>`
     };
-    const inner = map[id] || `<circle cx="11" cy="11" r="7" fill="${cCyan}" ${stroke}/>`;
+    const inner = map[id] || map[iconKey] || `<circle cx="11" cy="11" r="7" fill="${cCyan}" ${stroke}/>`;
     return `<span class="chip-icon"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">${inner}</svg></span>`;
   }
 
@@ -744,7 +751,7 @@
           ${iconHtml}
           <div class="chip-title">${esc(title)}</div>
           ${sub ? `<div class="chip-sub">${esc(sub)}</div>` : ""}
-          ${diveAction ? `<span class="chip-dive-tag" data-action="dive-stack">DIVE OS &rarr;</span>` : ""}
+          ${diveAction ? `<span class="chip-dive-tag" data-action="dive-stack">${esc((VOL.phone && VOL.phone.diveLabel) || "DIVE OS")} &rarr;</span>` : ""}
           ${anchorId ? `<span class="anchor-3d" data-anchor-id="${esc(anchorId)}" style="${anchorPos}"></span>` : ""}
         </div>
         <div class="chip-face chip-face-right"></div>
@@ -760,6 +767,7 @@
      ======================================================================== */
   function renderDevice3D() {
     const isColor = state.visualTheme === "color";
+    const ph = VOL.phone || {};
     const statusBarFill = isColor ? "#1E293B" : "#0D0D0D";
     const batteryFill = isColor ? "#3DDC84" : "#FFFFFF";
     const clockBg = isColor ? "#FFFDF5" : "#FFFFFF";
@@ -792,7 +800,7 @@
 
             <!-- Status Bar & Punch Hole Camera -->
             <rect x="0" y="0" width="206" height="28" fill="${statusBarFill}" />
-            <text x="14" y="18" font-family="monospace" font-size="11" font-weight="900" fill="${isColor ? "#38BDF8" : "#FFFFFF"}">5G</text>
+            <text x="14" y="18" font-family="monospace" font-size="11" font-weight="900" fill="${isColor ? "#38BDF8" : "#FFFFFF"}">${esc(ph.netLabel || "5G")}</text>
             <circle cx="103" cy="14" r="5" fill="#171717" stroke="#FFFFFF" stroke-width="1.6" />
             <rect x="166" y="9" width="24" height="10" rx="2" fill="none" stroke="#FFFFFF" stroke-width="1.6" />
             <rect x="168" y="11" width="18" height="6" fill="${batteryFill}" />
@@ -800,10 +808,10 @@
             <!-- Clock Panel -->
             <rect x="14" y="38" width="178" height="56" rx="${isColor ? "8" : "0"}" fill="${clockBg}" stroke="#0D0D0D" stroke-width="2.6" />
             ${isColor ? "" : '<rect x="14" y="38" width="178" height="56" fill="url(#mangaPhoneDots)" opacity="0.35" />'}
-            <text x="24" y="75" font-family="Impact, sans-serif" font-size="30" fill="#0D0D0D">10:15</text>
+            <text x="24" y="75" font-family="Impact, sans-serif" font-size="30" fill="#0D0D0D">${esc(ph.clock || "10:15")}</text>
             <rect x="116" y="46" width="66" height="21" rx="${isColor ? "4" : "0"}" fill="${clockBadgeFill}" />
-            <text x="149" y="61" text-anchor="middle" font-family="Impact, sans-serif" font-size="12" letter-spacing="0.6" fill="#FFFFFF">GEN 5</text>
-            <text x="149" y="84" text-anchor="middle" font-family="monospace" font-size="9.5" font-weight="900" fill="#0D0D0D">API 36 · 120Hz</text>
+            <text x="149" y="61" text-anchor="middle" font-family="Impact, sans-serif" font-size="12" letter-spacing="0.6" fill="#FFFFFF">${esc(ph.badge || "GEN 5")}</text>
+            <text x="149" y="84" text-anchor="middle" font-family="monospace" font-size="9.5" font-weight="900" fill="#0D0D0D">${esc(ph.sub || "API 36 · 120Hz")}</text>
 
             <!-- Heroic Bugdroid Splash Panel -->
             <g transform="translate(103, 148)">
@@ -819,7 +827,7 @@
                 <line x1="45" y1="-44" x2="22" y2="-22" />
               </g>
               <rect x="34" y="-36" width="46" height="17" rx="${isColor ? "4" : "0"}" fill="${isColor ? "#FF595E" : "var(--spot)"}" stroke="#0D0D0D" stroke-width="1.8" />
-              <text x="57" y="-24" text-anchor="middle" font-family="Impact, sans-serif" font-size="11" letter-spacing="0.5" fill="#FFFFFF">BOOT!!</text>
+              <text x="57" y="-24" text-anchor="middle" font-family="Impact, sans-serif" font-size="11" letter-spacing="0.5" fill="#FFFFFF">${esc(ph.stamp || "BOOT!!")}</text>
 
               <line x1="-11" y1="-16" x2="-19" y2="-28" stroke="#0D0D0D" stroke-width="3" stroke-linecap="round" />
               <line x1="11" y1="-16" x2="19" y2="-28" stroke="#0D0D0D" stroke-width="3" stroke-linecap="round" />
@@ -829,15 +837,15 @@
               <circle cx="-11" cy="-9.5" r="1.2" fill="#FFFFFF" />
               <circle cx="11" cy="-9.5" r="1.2" fill="#FFFFFF" />
               <rect x="-27" y="2" width="54" height="25" rx="4" fill="${bugdroidTorso}" stroke="#0D0D0D" stroke-width="2.4" />
-              <text x="0" y="19" text-anchor="middle" font-family="Impact, sans-serif" font-size="11" letter-spacing="0.6" fill="#FFFFFF">ANDROID</text>
+              <text x="0" y="19" text-anchor="middle" font-family="Impact, sans-serif" font-size="11" letter-spacing="0.6" fill="#FFFFFF">${esc(ph.torso || "ANDROID")}</text>
             </g>
 
             <!-- Jagged Action Burst CTA -->
             <g transform="translate(18, 206)">
               <polygon points="8,6 44,0 85,5 126,0 164,6 172,34 162,62 124,68 85,63 42,68 6,60 0,33" fill="#0D0D0D" transform="translate(3,3)" />
               <polygon points="8,6 44,0 85,5 126,0 164,6 172,34 162,62 124,68 85,63 42,68 6,60 0,33" fill="${ctaFill}" stroke="#0D0D0D" stroke-width="2.8" />
-              <text x="86" y="30" text-anchor="middle" font-family="Impact, sans-serif" font-size="17" fill="${ctaTopText}">BAM!! TAP PHONE</text>
-              <text x="86" y="51" text-anchor="middle" font-family="Impact, sans-serif" font-size="14.5" fill="#0D0D0D">EXPLODE IN 3D!</text>
+              <text x="86" y="30" text-anchor="middle" font-family="Impact, sans-serif" font-size="17" fill="${ctaTopText}">${esc(ph.ctaTop || "BAM!! TAP PHONE")}</text>
+              <text x="86" y="51" text-anchor="middle" font-family="Impact, sans-serif" font-size="14.5" fill="#0D0D0D">${esc(ph.ctaBottom || "EXPLODE IN 3D!")}</text>
             </g>
 
             <!-- App Icon Row -->
@@ -879,9 +887,9 @@
           <path d="M 47 72 A 19 18 0 0 1 85 72 Z" fill="${isColor ? "#3DDC84" : "#FFFFFF"}" stroke="#0D0D0D" stroke-width="2.4" />
           <circle cx="58" cy="64" r="2.2" fill="#0D0D0D" />
           <circle cx="74" cy="64" r="2.2" fill="#0D0D0D" />
-          <text x="66" y="96" text-anchor="middle" font-family="Impact, sans-serif" font-size="12" fill="#FFFFFF">Qi + NFC COIL</text>
+          <text x="66" y="96" text-anchor="middle" font-family="Impact, sans-serif" font-size="12" fill="#FFFFFF">${esc(ph.rearCoil || "Qi + NFC COIL")}</text>
         </svg>
-        <div style="font-family:monospace; font-size:10px; font-weight:900; color:#FFFFFF; letter-spacing:1px; border:1.5px solid ${isColor ? "#38BDF8" : "#FFFFFF"}; padding:2px 8px;">REAR SPEC &middot; TITANIUM</div>
+        <div style="font-family:monospace; font-size:10px; font-weight:900; color:#FFFFFF; letter-spacing:1px; border:1.5px solid ${isColor ? "#38BDF8" : "#FFFFFF"}; padding:2px 8px;">${esc(ph.rearBadge || "REAR SPEC · TITANIUM")}</div>
       </div>
     `;
 
@@ -929,6 +937,8 @@
 
   function renderHardware3D() {
     const isColor = state.visualTheme === "color";
+    const hw = VOL.hardware || {};
+    const chips = hw.chips || {};
     const spread = state.explodePct / 100;
     const sel = state.selectedId;
     const focusIdx = state.hwFocus === "all"
@@ -948,9 +958,9 @@
           <line x1="22" y1="145" x2="142" y2="25" stroke="${isColor ? "#FFFFFF" : "#0D0D0D"}" stroke-width="${isColor ? "3" : "1.5"}" opacity="${isColor ? "0.5" : "0.18"}" />
           <circle cx="114" cy="24" r="6" fill="#0D0D0D" />
           <rect x="20" y="40" width="188" height="28" rx="${isColor ? "4" : "0"}" fill="${isColor ? "#0284C7" : "#0D0D0D"}" />
-          <text x="114" y="59" text-anchor="middle" font-family="Impact, sans-serif" font-size="13.5" fill="#FFFFFF">01. OLED GLASS &amp; TOUCH</text>
+          <text x="114" y="59" text-anchor="middle" font-family="Impact, sans-serif" font-size="13.5" fill="#FFFFFF">${esc(hw.glassTitle || "01. OLED GLASS & TOUCH")}</text>
           <rect x="76" y="328" width="76" height="36" rx="${isColor ? "4" : "0"}" fill="${isColor ? "#1E293B" : "#0D0D0D"}" stroke="#0D0D0D" stroke-width="2" />
-          <text x="114" y="350" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="900" fill="${isColor ? "#38BDF8" : "#FFFFFF"}">DSI FLEX</text>
+          <text x="114" y="350" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="900" fill="${isColor ? "#38BDF8" : "#FFFFFF"}">${esc(hw.glassFlex || "DSI FLEX")}</text>
         </svg>
         <span class="anchor-3d" data-anchor-id="hw-glass" style="left:8%; top:26%;"></span>
       </div>
@@ -967,7 +977,7 @@
           <rect x="14" y="14" width="200" height="352" rx="20" fill="url(#mangaFrameHatch)" stroke="#0D0D0D" stroke-width="2.4" />
           <rect x="24" y="54" width="180" height="252" rx="12" fill="${isColor ? "#F8FAFC" : "#FFFFFF"}" stroke="#0D0D0D" stroke-width="2" stroke-dasharray="6 4" />
           <rect x="24" y="20" width="180" height="24" rx="${isColor ? "4" : "0"}" fill="${isColor ? "#334155" : "#0D0D0D"}" />
-          <text x="114" y="37" text-anchor="middle" font-family="Impact, sans-serif" font-size="13" fill="#FFFFFF">02. CNC MID-FRAME</text>
+          <text x="114" y="37" text-anchor="middle" font-family="Impact, sans-serif" font-size="13" fill="#FFFFFF">${esc(hw.frameTitle || "02. CNC MID-FRAME")}</text>
           <rect x="4" y="76" width="10" height="12" fill="${isColor ? "#FF595E" : "var(--spot)"}" stroke="#0D0D0D" stroke-width="1.6" />
           <rect x="214" y="76" width="10" height="12" fill="${isColor ? "#FF595E" : "var(--spot)"}" stroke="#0D0D0D" stroke-width="1.6" />
           <rect x="4" y="294" width="10" height="12" fill="${isColor ? "#FF595E" : "var(--spot)"}" stroke="#0D0D0D" stroke-width="1.6" />
@@ -976,10 +986,10 @@
           <circle cx="204" cy="28" r="5" fill="${isColor ? "#FFE14D" : "#FFFFFF"}" stroke="#0D0D0D" stroke-width="2" />
           <circle cx="24" cy="352" r="5" fill="${isColor ? "#FFE14D" : "#FFFFFF"}" stroke="#0D0D0D" stroke-width="2" />
           <circle cx="204" cy="352" r="5" fill="${isColor ? "#FFE14D" : "#FFFFFF"}" stroke="#0D0D0D" stroke-width="2" />
-          <text x="114" y="178" text-anchor="middle" font-family="Impact, sans-serif" font-size="15" fill="#0D0D0D">THERMAL CHASSIS</text>
-          <text x="114" y="198" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="900" fill="#475569">RF BANDS + GPIO KEYS</text>
+          <text x="114" y="178" text-anchor="middle" font-family="Impact, sans-serif" font-size="15" fill="#0D0D0D">${esc(hw.frameCenter || "THERMAL CHASSIS")}</text>
+          <text x="114" y="198" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="900" fill="#475569">${esc(hw.frameSub || "RF BANDS + GPIO KEYS")}</text>
           <rect x="70" y="324" width="88" height="32" rx="${isColor ? "4" : "0"}" fill="${isColor ? "#1E293B" : "#0D0D0D"}" />
-          <text x="114" y="344" text-anchor="middle" font-family="monospace" font-size="11" font-weight="900" fill="${isColor ? "#FFE14D" : "#FFFFFF"}">USB-C / DAC</text>
+          <text x="114" y="344" text-anchor="middle" font-family="monospace" font-size="11" font-weight="900" fill="${isColor ? "#FFE14D" : "#FFFFFF"}">${esc(hw.framePort || "USB-C / DAC")}</text>
         </svg>
         <span class="anchor-3d" data-anchor-id="hw-frame" style="left:94%; top:44%;"></span>
       </div>
@@ -1004,40 +1014,45 @@
             <circle cx="20" cy="356" r="4" /><circle cx="208" cy="356" r="4" />
           </g>
           <rect x="24" y="12" width="180" height="24" rx="${isColor ? "4" : "0"}" fill="${isColor ? "#FFE14D" : "#FFFFFF"}" stroke="#0D0D0D" stroke-width="2" />
-          <text x="114" y="28" text-anchor="middle" font-family="Impact, sans-serif" font-size="12.5" fill="#0D0D0D">${isColor ? "03. EMERALD PCB MOTHERBOARD" : "03. SUMI PCB MOTHERBOARD"}</text>
+          <text x="114" y="28" text-anchor="middle" font-family="Impact, sans-serif" font-size="12.5" fill="#0D0D0D">${esc(isColor ? (hw.pcbColorTitle || "03. EMERALD PCB MOTHERBOARD") : (hw.pcbMangaTitle || "03. SUMI PCB MOTHERBOARD"))}</text>
         </svg>
 
         ${buildChip3D({
           id: "hw-soc", left: 14, top: 48, w: 112, h: 114, d: 18,
-          title: "ARMv9 SoC", sub: "CPU · GPU · NPU",
+          title: (chips["hw-soc"] && chips["hw-soc"].title) || "ARMv9 SoC",
+          sub: (chips["hw-soc"] && chips["hw-soc"].sub) || "CPU · GPU · NPU",
           isIcChip: true, side: icSide, sideDark: icSideDark,
           isSelected: sel === "hw-soc", diveAction: true,
           anchorId: "hw-soc", anchorPos: "left:4%; top:50%;"
         })}
         ${buildChip3D({
           id: "hw-ram", left: 136, top: 48, w: 78, h: 68, d: 14,
-          title: "LPDDR5X", sub: "12GB RAM",
+          title: (chips["hw-ram"] && chips["hw-ram"].title) || "LPDDR5X",
+          sub: (chips["hw-ram"] && chips["hw-ram"].sub) || "12GB RAM",
           isIcChip: true, side: icSide, sideDark: icSideDark,
           isSelected: sel === "hw-ram",
           anchorId: "hw-ram", anchorPos: "left:96%; top:50%;"
         })}
         ${buildChip3D({
           id: "hw-storage", left: 136, top: 128, w: 78, h: 90, d: 14,
-          title: "UFS 4.0", sub: "/sys /data",
+          title: (chips["hw-storage"] && chips["hw-storage"].title) || "UFS 4.0",
+          sub: (chips["hw-storage"] && chips["hw-storage"].sub) || "/sys /data",
           isIcChip: true, side: icSide, sideDark: icSideDark,
           isSelected: sel === "hw-storage",
           anchorId: "hw-storage", anchorPos: "left:96%; top:50%;"
         })}
         ${buildChip3D({
           id: "hw-modem", left: 14, top: 176, w: 112, h: 78, d: 13,
-          title: "5G MODEM", sub: "Wi-Fi · BLE · RIL",
+          title: (chips["hw-modem"] && chips["hw-modem"].title) || "5G MODEM",
+          sub: (chips["hw-modem"] && chips["hw-modem"].sub) || "Wi-Fi · BLE · RIL",
           isIcChip: true, side: icSide, sideDark: icSideDark,
           isSelected: sel === "hw-modem",
           anchorId: "hw-modem", anchorPos: "left:4%; top:50%;"
         })}
         ${buildChip3D({
           id: "hw-sensors", left: 14, top: 268, w: 200, h: 76, d: 14,
-          title: "SENSOR HUB & CAMERA ISP", sub: "CHRE Gyro · MIPI CSI-2",
+          title: (chips["hw-sensors"] && chips["hw-sensors"].title) || "SENSOR HUB & CAMERA ISP",
+          sub: (chips["hw-sensors"] && chips["hw-sensors"].sub) || "CHRE Gyro · MIPI CSI-2",
           isIcChip: true, side: icSide, sideDark: icSideDark,
           isSelected: sel === "hw-sensors",
           anchorId: "hw-sensors", anchorPos: "left:4%; top:50%;"
@@ -1054,18 +1069,18 @@
             </pattern>
           </defs>
           <rect x="20" y="14" width="188" height="24" rx="${isColor ? "4" : "0"}" fill="${isColor ? "#147D45" : "#0D0D0D"}" />
-          <text x="114" y="30" text-anchor="middle" font-family="Impact, sans-serif" font-size="13" fill="#FFFFFF">04. BATTERY &amp; COOLING</text>
+          <text x="114" y="30" text-anchor="middle" font-family="Impact, sans-serif" font-size="13" fill="#FFFFFF">${esc(hw.batTitle || "04. BATTERY & COOLING")}</text>
           <path d="M 38 120 L 38 66 C 38 52 52 52 72 52 L 178 52" fill="none" stroke="${isColor ? "#C2410C" : "#0D0D0D"}" stroke-width="14" stroke-linecap="round" />
           <path d="M 38 120 L 38 66 C 38 52 52 52 72 52 L 178 52" fill="none" stroke="${isColor ? "#FDBA74" : "#FFFFFF"}" stroke-width="6" stroke-linecap="round" stroke-dasharray="6 5" />
-          <text x="122" y="55" text-anchor="middle" font-family="monospace" font-size="9" font-weight="900" fill="${isColor ? "#141414" : "#0D0D0D"}">VAPOR PIPE</text>
+          <text x="122" y="55" text-anchor="middle" font-family="monospace" font-size="9" font-weight="900" fill="${isColor ? "#141414" : "#0D0D0D"}">${esc(hw.batPipe || "VAPOR PIPE")}</text>
           <rect x="24" y="80" width="180" height="218" rx="8" fill="${isColor ? "#147D45" : "#0D0D0D"}" stroke="#0D0D0D" stroke-width="3" />
           <rect x="34" y="94" width="160" height="190" rx="5" fill="${isColor ? "#3DDC84" : "#FFFFFF"}" />
           ${isColor ? "" : '<rect x="34" y="94" width="160" height="190" rx="5" fill="url(#mangaBatDots)" />'}
           <polygon points="118,116 96,158 115,158 107,194 140,148 119,148" fill="${isColor ? "#FFE14D" : "var(--spot)"}" stroke="#0D0D0D" stroke-width="2.5" />
-          <text x="114" y="224" text-anchor="middle" font-family="Impact, sans-serif" font-size="21" fill="#0D0D0D">5000 mAh</text>
-          <text x="114" y="246" text-anchor="middle" font-family="monospace" font-size="11" font-weight="900" fill="#0D0D0D">3.88V Li-Ion CELL</text>
+          <text x="114" y="224" text-anchor="middle" font-family="Impact, sans-serif" font-size="21" fill="#0D0D0D">${esc(hw.batMain || "5000 mAh")}</text>
+          <text x="114" y="246" text-anchor="middle" font-family="monospace" font-size="11" font-weight="900" fill="#0D0D0D">${esc(hw.batSub || "3.88V Li-Ion CELL")}</text>
           <rect x="24" y="312" width="180" height="44" rx="${isColor ? "6" : "0"}" fill="${isColor ? "#1E293B" : "#0D0D0D"}" />
-          <text x="114" y="339" text-anchor="middle" font-family="Impact, sans-serif" font-size="13.5" fill="${isColor ? "#FFE14D" : "#FFFFFF"}">PMIC POWER REGULATOR</text>
+          <text x="114" y="339" text-anchor="middle" font-family="Impact, sans-serif" font-size="13.5" fill="${isColor ? "#FFE14D" : "#FFFFFF"}">${esc(hw.batBottom || "PMIC POWER REGULATOR")}</text>
         </svg>
         <span class="anchor-3d" data-anchor-id="hw-battery" style="left:94%; top:50%;"></span>
       </div>
@@ -1081,11 +1096,11 @@
         <svg width="136" height="136" viewBox="0 0 136 136" aria-hidden="true">
           <circle cx="68" cy="68" r="54" fill="none" stroke="${isColor ? "#38BDF8" : "#FFFFFF"}" stroke-width="3.5" stroke-dasharray="8 5" />
           <circle cx="68" cy="68" r="38" fill="none" stroke="${isColor ? "#FFE14D" : "var(--spot)"}" stroke-width="2.5" stroke-dasharray="5 4" />
-          <text x="68" y="66" text-anchor="middle" font-family="Impact, sans-serif" font-size="15" fill="#FFFFFF">NFC + Qi</text>
-          <text x="68" y="84" text-anchor="middle" font-family="monospace" font-size="10" font-weight="900" fill="${isColor ? "#7DD3FC" : "#D4D4D8"}">WIRELESS COIL</text>
+          <text x="68" y="66" text-anchor="middle" font-family="Impact, sans-serif" font-size="15" fill="#FFFFFF">${esc(hw.backCoil || "NFC + Qi")}</text>
+          <text x="68" y="84" text-anchor="middle" font-family="monospace" font-size="10" font-weight="900" fill="${isColor ? "#7DD3FC" : "#D4D4D8"}">${esc(hw.backSub || "WIRELESS COIL")}</text>
         </svg>
         <div style="font-family:Impact,sans-serif; font-size:13px; background:${isColor ? "#FFE14D" : "#FFFFFF"}; color:#0D0D0D; border:2px solid #0D0D0D; padding:2px 10px;">
-          05. REAR GLASS SHELL
+          ${esc(hw.backTitle || "05. REAR GLASS SHELL")}
         </div>
         <span class="anchor-3d" data-anchor-id="hw-back" style="left:92%; top:66%;"></span>
       </div>
@@ -1159,6 +1174,7 @@
   function renderStack3D(isTracer) {
     const isColor = state.visualTheme === "color";
     const themeMap = isColor ? DECK_THEME_COLOR : DECK_THEME;
+    const deckOverrides = VOL.deckLabels || {};
     const spread = state.explodePct / 100;
     const sel = state.selectedId;
     const focusIdx = (!isTracer && state.stackFocus !== "all")
@@ -1170,7 +1186,9 @@
     const activeStep = (isTracer && trace && trace.steps) ? trace.steps[safeTraceIdx] : null;
 
     const decksHtml = DATA.stackDecks.map((deck, idx) => {
-      const theme = themeMap[deck.id];
+      const baseTheme = themeMap[deck.id];
+      const ov = deckOverrides[deck.id] || {};
+      const theme = { ...baseTheme, ...ov };
       const pos = getDeckTransform(deck, spread, isTracer, focusIdx, idx);
       const isPeeledAway = !isTracer && focusIdx !== -1 && idx < focusIdx;
       const isBehind = !isTracer && focusIdx !== -1 && idx > focusIdx;
@@ -1198,7 +1216,7 @@
           d: 12,
           title: mod.shortLabel,
           sub: isModActiveTracer ? activeStep.sfx : "",
-          iconHtml: getMangaModuleIcon(mod.id),
+          iconHtml: getMangaModuleIcon(mod.id, mod.iconKey),
           bg: "#FFFFFF",
           side: theme.chipSide || "#262626",
           sideDark: theme.chipSideDark || "#0D0D0D",
@@ -1274,8 +1292,10 @@
      ======================================================================== */
   function getActiveCalloutSpecs() {
     const modeId = getCurrentMode().id;
+    const co = VOL.callouts || {};
 
     if (modeId === "device") {
+      if (Array.isArray(co.device)) return co.device;
       return [
         { id: "dev-screen", anchorId: "dev-screen", title: "DISPLAY & TOUCH", text: "120Hz OLED + capacitive grid", side: "left", slot: 0 },
         { id: "dev-os", anchorId: "dev-os", title: "5-LAYER OS INSIDE", text: "Tap phone to explode in 3D!", side: "left", slot: 1 },
@@ -1286,6 +1306,7 @@
 
     if (modeId === "hardware") {
       if (state.hwFocus === "hw-pcb") {
+        if (Array.isArray(co.hardwarePcb)) return co.hardwarePcb;
         return [
           { id: "hw-soc", anchorId: "hw-soc", title: "ARMv9 SoC", text: "CPU + GPU + NPU + ISP die", side: "left", slot: 0 },
           { id: "hw-modem", anchorId: "hw-modem", title: "5G / WI-FI MODEM", text: "Dedicated radio processor", side: "left", slot: 1 },
@@ -1297,6 +1318,7 @@
         const part = ITEMS_BY_ID.get(state.hwFocus);
         return part ? [{ id: part.id, anchorId: part.id, title: part.shortLabel.toUpperCase(), text: truncateWords(part.narrator, 48), side: "right", slot: 0 }] : [];
       }
+      if (Array.isArray(co.hardwareAll)) return co.hardwareAll;
       return [
         { id: "hw-glass", anchorId: "hw-glass", title: "01. OLED GLASS", text: "Capacitive mesh + DSI flex", side: "left", slot: 0 },
         { id: "hw-soc", anchorId: "hw-soc", title: "03. PCB & 5 CHIPS", text: "Click to peel open silicon!", side: "left", slot: 1 },
@@ -1307,6 +1329,7 @@
 
     if (modeId === "stack") {
       if (state.stackFocus === "all") {
+        if (Array.isArray(co.stackAll)) return co.stackAll;
         return [
           { id: "app-manifest", anchorId: "layer-apps-L", title: "05 · USER APPS", text: "APK · Manifest · Sandbox", side: "left", slot: 0 },
           { id: "fw-ams", anchorId: "layer-framework-R", title: "04 · FRAMEWORK", text: "AMS · WMS · PMS · Looper", side: "right", slot: 0 },
@@ -1450,8 +1473,8 @@
     }
     if (el.brandKicker) {
       el.brandKicker.textContent = isColor
-        ? "FULL-COLOR 3D COMIC ATLAS · ANDROID INTERNALS"
-        : "SHONEN TECH ATLAS · ANDROID INTERNALS";
+        ? (VOL.brandKickerColor || "FULL-COLOR 3D COMIC ATLAS · ANDROID INTERNALS")
+        : (VOL.brandKickerManga || "SHONEN TECH ATLAS · ANDROID INTERNALS");
     }
 
     el.modeNav.innerHTML = DATA.modes.map((m, idx) => {
@@ -1563,6 +1586,7 @@
       state.stackFocus === "layer-kernel" ||
       isBootSelected ||
       String(state.selectedId || "").startsWith("kern-") ||
+      String(state.selectedId || "").startsWith("sec-kern-") ||
       String(state.selectedId || "").startsWith("boot-")
     );
 
@@ -1574,7 +1598,7 @@
 
     el.bootStrip.hidden = false;
     el.bootStrip.innerHTML = `
-      <div class="boot-relay-head">BOOT RELAY &middot; POWER-ON SEQUENCE (STEPS 1 &rarr; ${bootSteps.length}):</div>
+      <div class="boot-relay-head">${esc(VOL.bootStripTitle || `BOOT RELAY · POWER-ON SEQUENCE (STEPS 1 -> ${bootSteps.length}):`)}</div>
       <div class="boot-relay-pills">
         ${bootSteps.map((b) => `
           <button type="button" class="boot-pill ${state.selectedId === b.id ? "is-active" : ""}" data-part="${esc(b.id)}">

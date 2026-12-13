@@ -1,27 +1,29 @@
-# Android: Under the Hood — Interactive 3D Internals Atlas
+# Android: Under the Hood — Interactive 3D Internals & Security Atlas
 
-An interactive **3D exploded atlas** teaching **Android 14–16 AOSP internals** from physical silicon up through the GKI Linux Kernel, Stable AIDL HALs, ART Runtime, Android Framework, and sandboxed Apps — with a **one-click Style Toggle** between **Manga Ink Edition** (`+Red` / `Pure B&W`) and **Full-Color 3D Comic Edition**.
+An interactive **3D exploded atlas** in two companion volumes teaching **Android 14–16 AOSP internals** (Vol. 01) and **Android Security Research** (Vol. 02) — with a **one-click Style Toggle** between **Manga Ink Edition** (`+Red` / `Pure B&W`) and **Full-Color 3D Comic Edition**.
 
-- **Live GitHub Pages Site:** https://nighthawkk.github.io/android-under-the-hood/
-- **Download 8-Page Manga Comic Book + Cheat-Sheet PDF:** https://nighthawkk.github.io/android-under-the-hood/downloads/android-under-the-hood-manga-comic.pdf
-- **Download 1-Page Study Cheat-Sheet PDF:** https://nighthawkk.github.io/android-under-the-hood/downloads/android-under-the-hood-cheatsheet.pdf
+### Vol. 01 — Android Internals Atlas
+- **Live Site (Vol. 01):** https://nighthawkk.github.io/android-under-the-hood/
+- **Download Vol. 01 8-Page Manga Comic Book + Cheat-Sheet PDF:** https://nighthawkk.github.io/android-under-the-hood/downloads/android-under-the-hood-manga-comic.pdf
+- **Download Vol. 01 1-Page Study Cheat-Sheet PDF:** https://nighthawkk.github.io/android-under-the-hood/downloads/android-under-the-hood-cheatsheet.pdf
+
+### Vol. 02 — Android Security Research Atlas
+- **Live Site (Vol. 02):** https://nighthawkk.github.io/android-under-the-hood/vol2/
+- **Download Vol. 02 8-Page Security Manga Comic + Cheat-Sheet PDF:** https://nighthawkk.github.io/android-under-the-hood/downloads/android-under-the-hood-vol2-security-manga.pdf
+- **Download Vol. 02 1-Page Security Researcher Cheat-Sheet PDF:** https://nighthawkk.github.io/android-under-the-hood/downloads/android-under-the-hood-vol2-security-cheatsheet.pdf
 
 ## Key Features
 
-- **One-Click Style Toggle (`Style: Manga` ↔ `Style: Color 3D`)**: Switch instantaneously between authentic Tankobon Manga ink (halftone screentones, Shuchusen speedlines, `+Red` / `Pure B&W` toggle) and vibrant Full-Color 3D Comic styling (emerald PCB with gold traces, metallic IC chips, color-coded 5-deck OS tower, Android-green Bugdroid) — persisted automatically in `localStorage`.
-- **Interactive 3D Orbit, Explode, Peel & Zoom (`50%–180%`)**: Drag to rotate 360°, peel hardware slabs or OS decks individually, and zoom smoothly via toolbar controls, floating canvas HUD, mouse wheel, two-finger touch pinch, or `+` / `-` / `0` keyboard shortcuts.
-- **Guided Story Mode (10 Scenes)**: Step-by-step beginner walkthrough from device exterior to silicon, Verified Boot, Binder IPC, Zygote, `system_server`, App Sandbox, and live full-stack traces with automatic 3D camera & peel choreography.
-- **Break Android! Interactive Failure Labs**: 4 hands-on simulators synced live to the 3D stack:
-  1. **5s Input ANR** (`Looper` stall vs. `InputDispatcher` `mWaitQueue` 5,000 ms timeout)
-  2. **`LMKD` & `OomAdjuster` RAM Pressure** (live PSI pressure slider freezing & reaping 8 processes by `oom_score_adj`)
-  3. **120 Hz Frame Jank & `BufferStuffing`** (live FrameTimeline vs. `8.33 ms` / `16.67 ms` VSync deadline)
-  4. **1 MB Binder Buffer Overflow** (`1016 KB` / `992 KB` shared `mmap` cap, `TransactionTooLargeException`, and zero-copy `SharedMemory` FD fix)
-- **3-Tab Progressive Deep Inspector**: Switch cleanly between **Internals** (Android 14–16 breakdown, Key Specs, Execution Flow, Sensei's Field Note), **AOSP & ADB Lab** (real AOSP/kernel source paths + one-click copyable `adb`/Perfetto commands), and **Mastery Quiz** (12 deep questions across all 4 chapters).
-- **Saved Progress & 1-Page Printable Cheat-Sheet**: Persists Explored (`X/48`), Rank, Quiz scores (`X/12`), Story step, and Style/Ink/Label preferences in `localStorage`, plus a **1-Page Printable/Exportable Cheat-Sheet** (`Print / Save PDF`, `Copy Markdown`, `Download .md`) and live **Index & Search** across all 48 subsystems, 8 Verified Boot steps, and 5 full-stack signal traces.
+- **One-Click Volume Switcher (`Vol. 01: Internals` ↔ `Vol. 02: Security`)**: Jump seamlessly between AOSP architecture fundamentals and defensive Android 14–16 security auditing with independent progress tracking.
+- **One-Click Style Toggle (`Style: Manga` ↔ `Style: Color 3D`)**: Switch instantaneously between Tankobon Manga ink (`+Red` / `Pure B&W`) and Full-Color 3D Comic styling — persisted automatically in `localStorage`.
+- **Interactive 3D Orbit, Explode, Peel & Zoom (`50%–180%`)**: Drag to rotate 360°, peel hardware slabs or OS/security decks individually, and zoom via toolbar, floating HUD, scroll wheel, pinch, or `+` / `-` / `0`.
+- **Vol. 01 — Internals & Failure Labs**: 48 AOSP subsystems, 10-scene Guided Story Mode, 8-step Verified Boot Relay, 5 live full-stack traces, 12 Mastery Quizzes, and 4 **Break Android!** simulators (`5s ANR`, `LMKD RAM Pressure`, `120 Hz Frame Jank`, `1 MB Binder Cap`).
+- **Vol. 02 — Security Research & Audit Labs**: 48 security modules across 5 Defense-in-Depth tiers (ARMv9 MTE/PAC, StrongBox HSM & Weaver, pKVM EL2, SELinux MAC/`neverallow`/`allowxperm`, `seccomp-bpf`, Rust HALs, Scudo/CFI, Keystore2, App IPC/WebView/APK v2-v4), 8-step Verified Boot & Hardware Key Attestation Chain, 5 Attack-Defense Traces, 10-scene Security Story Mode, 12 Security Quizzes, and 4 interactive **Audit Labs** (`SELinux AVC`, `IPC & Intents`, `ARMv9 MTE/CFI`, `Key Attestation & TLS Pinning`).
+- **Printable & Downloadable Resources**: Offline 8-page Manga Comic + Pull-Out Cheat-Sheet PDFs, standalone 1-page Cheat-Sheet PDFs, in-app printable Cheat-Sheet modals (`Print`, `Copy Markdown`, `Download .md`), and live `Index & Search`.
 
 ## Running Locally
 
-Zero build step and zero external dependencies — open `index.html` via any local static server:
+Zero build step and zero external dependencies — open `index.html` or `vol2/index.html` via any local static server:
 
 ```bash
 python3 -m http.server 8770
