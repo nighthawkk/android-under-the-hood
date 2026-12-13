@@ -1004,6 +1004,8 @@
           <div class="arena-cert-input-row">
             <input type="text" id="arena-cert-name" class="index-search-input" value="${esc(arenaState.certName)}" placeholder="Your Name or Handle (e.g. Alex · Android Researcher)" maxlength="36" />
             <button type="button" class="manga-btn manga-btn-sm manga-btn-cta" id="btn-arena-download-cert">Download PNG Certificate</button>
+            <button type="button" class="manga-btn manga-btn-sm manga-btn-spot" id="btn-arena-share-x">Share on X &rarr;</button>
+            <button type="button" class="manga-btn manga-btn-sm" id="btn-arena-copy-share">Copy Share Post</button>
           </div>
         </div>
         <div class="arena-cert-canvas-box">
@@ -1162,6 +1164,30 @@
       a.click();
       a.remove();
       API.triggerSfx("CERT SAVED!!");
+      return;
+    }
+
+    if (e.target.closest("#btn-arena-share-x") || e.target.closest("#btn-arena-copy-share")) {
+      const solved = arenaState.solvedIds.size;
+      const volUrl = VOL_KEY === "vol2"
+        ? "https://nighthawkk.github.io/android-under-the-hood/vol2/?arena=1"
+        : VOL_KEY === "vol3"
+          ? "https://nighthawkk.github.io/android-under-the-hood/vol3/?arena=1"
+          : "https://nighthawkk.github.io/android-under-the-hood/?arena=1";
+      const shareMsg = `Just cleared ${solved}/${CHALLENGES.length} cases in the ${META.num} ${META.badge} on Android: Under the Hood (interactive 3D manga Android 14-16 atlas)! Try beating my score: ${volUrl}`;
+      if (e.target.closest("#btn-arena-share-x")) {
+        const intentUrl = `https://x.com/intent/tweet?text=${encodeURIComponent(shareMsg)}`;
+        window.open(intentUrl, "_blank", "noopener,noreferrer");
+        API.triggerSfx("SHARED!!");
+      } else {
+        const btn = e.target.closest("#btn-arena-copy-share");
+        API.copyToClipboard(shareMsg).then((ok) => {
+          if (ok && btn) {
+            btn.textContent = "Copied Post!";
+            setTimeout(() => { btn.textContent = "Copy Share Post"; }, 1600);
+          }
+        });
+      }
     }
   });
 

@@ -1,9 +1,13 @@
 # Android: Under the Hood — Interactive 3D Internals, Security & Performance Trilogy
 
+![Android: Under the Hood Interactive 3D Preview](assets/demo-preview.gif)
+
 An interactive **3D exploded atlas** in three companion volumes teaching **Android 14–16 AOSP internals** (Vol. 01), **Android Security Research** (Vol. 02), and **Performance, Battery & Perfetto Tracing** (Vol. 03) — with a **one-click Style Toggle** (`Style: Manga` ↔ `Style: Color 3D`), **Spot-the-Bug & Incident Triage Arena** (18 hands-on cases + downloadable Manga Completion Certificates), and a **Unified Series Hub**.
 
-### Unified Series Hub (Bookshelf, Global Search & Role-Based Study Tracks)
-- **Series Hub:** https://nighthawkk.github.io/android-under-the-hood/hub/
+### Unified Series Hub & Shareable Kits
+- **Series Hub (Bookshelf, Global Search & Role Tracks):** https://nighthawkk.github.io/android-under-the-hood/hub/
+- **5-Slide LinkedIn Cheat-Sheet Carousel PDF:** https://nighthawkk.github.io/android-under-the-hood/downloads/android-under-the-hood-linkedin-carousel.pdf
+- **Full Interactive Demo Video (`.webm`):** https://nighthawkk.github.io/android-under-the-hood/downloads/android-under-the-hood-demo.webm
 
 ### Vol. 01 — Android Internals Atlas
 - **Live Site (Vol. 01):** https://nighthawkk.github.io/android-under-the-hood/
