@@ -871,13 +871,45 @@
       }
     });
 
+    function patchActiveSimLive() {
+      const body = el.breakPanel.querySelector(".break-lab-body");
+      if (!body) {
+        renderBreakLab();
+        return;
+      }
+      const temp = document.createElement("div");
+      if (labState.activeSim === "anr") temp.innerHTML = renderAnrSim();
+      else if (labState.activeSim === "lmkd") temp.innerHTML = renderLmkdSim();
+      else if (labState.activeSim === "jank") temp.innerHTML = renderJankSim();
+      else temp.innerHTML = renderBinderSim();
+
+      const oldStatus = body.querySelector(".sim-status");
+      const newStatus = temp.querySelector(".sim-status");
+      if (oldStatus && newStatus) {
+        oldStatus.className = newStatus.className;
+        oldStatus.textContent = newStatus.textContent;
+      }
+
+      const oldVals = body.querySelectorAll(".sim-slider-row .stat-value");
+      const newVals = temp.querySelectorAll(".sim-slider-row .stat-value");
+      oldVals.forEach((node, idx) => {
+        if (newVals[idx]) node.textContent = newVals[idx].textContent;
+      });
+
+      const oldVis = body.querySelector(".sim-visual-col");
+      const newVis = temp.querySelector(".sim-visual-col");
+      if (oldVis && newVis) {
+        oldVis.innerHTML = newVis.innerHTML;
+      }
+    }
+
     el.breakPanel.addEventListener("input", (e) => {
       if (!e.target) return;
       if (e.target.id === "sim-anr-slider") {
         const val = Number(e.target.value);
         const crossed = labState.anrBlockMs < 5000 && val >= 5000;
         labState.anrBlockMs = val;
-        renderBreakLab();
+        patchActiveSimLive();
         if (crossed) sync3DToActiveSim("ANR!! FREEZE!");
       } else if (e.target.id === "sim-psi-slider") {
         const val = Number(e.target.value);
@@ -887,13 +919,13 @@
           API.triggerSfx("LMKD KILL!");
         }
         labState.lastKilledCount = killedNow;
-        renderBreakLab();
+        patchActiveSimLive();
       } else if (e.target.id === "sim-ui-slider") {
         labState.uiWorkMs = Number(e.target.value);
-        renderBreakLab();
+        patchActiveSimLive();
       } else if (e.target.id === "sim-gpu-slider") {
         labState.gpuWorkMs = Number(e.target.value);
-        renderBreakLab();
+        patchActiveSimLive();
       }
     });
   }
@@ -944,9 +976,11 @@
         a.click();
         document.body.removeChild(a);
         setTimeout(() => URL.revokeObjectURL(url), 1000);
-        const orig = el.btnDownloadSheetMd.textContent;
+        const orig = el.btnDownloadSheetMd.getAttribute("data-orig-label") || el.btnDownloadSheetMd.textContent;
+        el.btnDownloadSheetMd.setAttribute("data-orig-label", orig);
         el.btnDownloadSheetMd.textContent = "Downloaded!";
-        setTimeout(() => { el.btnDownloadSheetMd.textContent = orig; }, 1400);
+        clearTimeout(el.btnDownloadSheetMd._dlTimer);
+        el.btnDownloadSheetMd._dlTimer = setTimeout(() => { el.btnDownloadSheetMd.textContent = orig; }, 1400);
       } catch (_) {
         API.copyToClipboard(CHEATSHEET_MD, el.btnDownloadSheetMd);
       }

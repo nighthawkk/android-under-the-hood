@@ -343,6 +343,7 @@
     hwFocus: "all",
     stackFocus: "all",
     cam: { ...DEFAULT_CAMERAS.device },
+    camPreset: "iso",
     autoOrbit: false,
     autoOrbitRaf: null,
     calloutRaf: null,
@@ -592,6 +593,7 @@
 
   function resetCurrentCamera() {
     stopAutoOrbit();
+    state.camPreset = "iso";
     const modeId = getCurrentMode().id;
     if (modeId === "hardware" && state.hwFocus !== "all") {
       state.cam = state.hwFocus === "hw-pcb"
@@ -1340,6 +1342,8 @@
     return [];
   }
 
+  let lastCalloutHtml = "";
+
   function syncCalloutsOnce() {
     const vpRect = el.viewport.getBoundingClientRect();
     if (!vpRect.width || !vpRect.height) return;
@@ -1363,7 +1367,10 @@
 
     if (isMobile || !state.showCallouts) {
       el.calloutSvg.innerHTML = "";
-      el.calloutClouds.innerHTML = "";
+      if (lastCalloutHtml !== "") {
+        el.calloutClouds.innerHTML = "";
+        lastCalloutHtml = "";
+      }
       return;
     }
 
@@ -1401,7 +1408,10 @@
     });
 
     el.calloutSvg.innerHTML = svgLines;
-    el.calloutClouds.innerHTML = cloudsHtml;
+    if (cloudsHtml !== lastCalloutHtml) {
+      el.calloutClouds.innerHTML = cloudsHtml;
+      lastCalloutHtml = cloudsHtml;
+    }
   }
 
   function animateCalloutSync(durationMs = 580) {
@@ -1510,10 +1520,10 @@
     el.controlsBar.innerHTML = `
       <div class="controls-row">
         <div class="pill-group" aria-label="3D camera presets">
-          <button type="button" class="mini-pill" data-cam-preset="iso">3/4 Exploded</button>
-          <button type="button" class="mini-pill" data-cam-preset="front">Front</button>
-          <button type="button" class="mini-pill" data-cam-preset="side">Side Cutaway</button>
-          <button type="button" class="mini-pill" data-cam-preset="top">Top View</button>
+          <button type="button" class="mini-pill ${state.camPreset === "iso" ? "is-active" : ""}" data-cam-preset="iso">3/4 Exploded</button>
+          <button type="button" class="mini-pill ${state.camPreset === "front" ? "is-active" : ""}" data-cam-preset="front">Front</button>
+          <button type="button" class="mini-pill ${state.camPreset === "side" ? "is-active" : ""}" data-cam-preset="side">Side Cutaway</button>
+          <button type="button" class="mini-pill ${state.camPreset === "top" ? "is-active" : ""}" data-cam-preset="top">Top View</button>
           <button type="button" class="mini-pill ${state.autoOrbit ? "is-active" : ""}" id="btn-auto-orbit">
             ${state.autoOrbit ? "Stop Spin" : "Auto-Spin"}
           </button>
@@ -1992,45 +2002,68 @@
   }
 
   /* ---------- Mode, Focus & Selection Actions ---------- */
+  function syncSceneSelectionInPlace() {
+    const sel = state.selectedId;
+    const isTracer = getCurrentMode().id === "tracer";
+    el.sceneRig.querySelectorAll(".chip-3d").forEach((node) => {
+      node.classList.toggle("is-selected", !isTracer && node.getAttribute("data-part") === sel);
+    });
+    el.sceneRig.querySelectorAll(".slab-3d").forEach((node) => {
+      node.classList.toggle("is-selected", !isTracer && node.getAttribute("data-slab-id") === sel);
+    });
+  }
+
   function selectPart(partId, sfxText = "PING!") {
     if (!partId || !ITEMS_BY_ID.has(partId)) return;
     const wasNew = !state.discovered.has(partId);
     state.selectedId = partId;
     state.discovered.add(partId);
     if (wasNew) triggerSfx(sfxText);
-    renderAll();
+    saveProgress();
+    renderMasthead();
+    syncSceneSelectionInPlace();
+    renderBootStrip();
+    renderInspector();
+    syncCalloutsOnce();
+    if (!el.modalBackdrop.hidden) {
+      renderStackModalList();
+    }
   }
 
   function setHardwareFocus(slabId) {
-    state.hwFocus = slabId;
-    if (slabId === "hw-pcb") {
+    const target = (slabId !== "all" && state.hwFocus === slabId) ? "all" : slabId;
+    state.hwFocus = target;
+    state.camPreset = "iso";
+    if (target === "hw-pcb") {
       state.selectedId = "hw-soc";
       state.discovered.add("hw-soc");
       state.cam = { rotX: 9, rotY: -16, rotZ: 0, zoom: 1.08 };
-    } else if (slabId === "all") {
+    } else if (target === "all") {
       state.cam = { ...DEFAULT_CAMERAS.hardware };
     } else {
-      state.selectedId = slabId;
-      state.discovered.add(slabId);
+      state.selectedId = target;
+      state.discovered.add(target);
       state.cam = { rotX: 11, rotY: -20, rotZ: 0, zoom: 1.04 };
     }
-    triggerSfx("SHING! PEEL!");
+    triggerSfx(target === "all" ? "ALL SLABS!" : "SHING! PEEL!");
     renderAll();
   }
 
   function setStackFocus(deckId) {
-    state.stackFocus = deckId;
-    if (deckId === "all") {
+    const target = (deckId !== "all" && state.stackFocus === deckId) ? "all" : deckId;
+    state.stackFocus = target;
+    state.camPreset = "iso";
+    if (target === "all") {
       state.cam = { ...DEFAULT_CAMERAS.stack };
     } else {
-      const deck = DATA.stackDecks.find((d) => d.id === deckId);
+      const deck = DATA.stackDecks.find((d) => d.id === target);
       if (deck && deck.modules[0]) {
         state.selectedId = deck.modules[0].id;
         state.discovered.add(deck.modules[0].id);
       }
       state.cam = { rotX: 34, rotY: 0, rotZ: -12, zoom: 1.06 };
     }
-    triggerSfx("SHING! PEEL!");
+    triggerSfx(target === "all" ? "ALL DECKS!" : "SHING! PEEL!");
     renderAll();
   }
 
@@ -2045,6 +2078,7 @@
     state.hwFocus = opts.hwFocus || "all";
     state.stackFocus = opts.stackFocus || "all";
     state.cam = { ...DEFAULT_CAMERAS[mode.id] };
+    state.camPreset = "iso";
 
     if (mode.id === "hardware" && state.hwFocus !== "all") {
       state.cam = state.hwFocus === "hw-pcb"
@@ -2088,7 +2122,7 @@
 
   el.viewport.addEventListener("pointerdown", (e) => {
     if (e.button !== 0 && e.pointerType === "mouse") return;
-    if (e.target.closest(".floating-cloud") || e.target.closest(".viewport-zoom-hud")) return;
+    if (e.target.closest(".floating-cloud") || e.target.closest(".viewport-zoom-hud") || e.target.closest(".chip-dive-tag")) return;
 
     activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
     if (activePointers.size === 2) {
@@ -2123,8 +2157,9 @@
     if (!dragState) return;
     const dx = e.clientX - dragState.startX;
     const dy = e.clientY - dragState.startY;
-    if (!dragState.moved && Math.hypot(dx, dy) > 5) {
+    if (!dragState.moved && Math.hypot(dx, dy) > 6) {
       dragState.moved = true;
+      state.camPreset = "custom";
       stopAutoOrbit();
       el.viewport.classList.add("is-dragging");
       renderControlsBar();
@@ -2148,7 +2183,7 @@
     if (!dragState) return;
     if (dragState.moved) {
       suppressNextClick = true;
-      setTimeout(() => { suppressNextClick = false; }, 60);
+      setTimeout(() => { suppressNextClick = false; }, 40);
     }
     dragState = null;
     el.viewport.classList.remove("is-dragging");
@@ -2272,6 +2307,7 @@
     if (presetBtn) {
       stopAutoOrbit();
       const preset = presetBtn.getAttribute("data-cam-preset");
+      state.camPreset = preset;
       const modeId = getCurrentMode().id;
       const curZoom = state.cam.zoom;
       if (preset === "iso") {
@@ -2366,7 +2402,10 @@
   });
 
   el.viewport.addEventListener("click", (e) => {
-    if (suppressNextClick) return;
+    if (suppressNextClick) {
+      suppressNextClick = false;
+      return;
+    }
     if (e.target.closest(".viewport-zoom-hud")) return;
 
     const calloutBtn = e.target.closest("[data-callout-part]");

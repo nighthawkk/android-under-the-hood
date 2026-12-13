@@ -21,6 +21,10 @@
   border: 0;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 html,
 body {
   margin: 0;
@@ -245,6 +249,7 @@ body {
   text-transform: uppercase;
   padding: 7px 14px;
   cursor: pointer;
+  text-decoration: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;

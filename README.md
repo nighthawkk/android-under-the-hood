@@ -3,6 +3,8 @@
 An interactive **3D exploded atlas** teaching **Android 14–16 AOSP internals** from physical silicon up through the GKI Linux Kernel, Stable AIDL HALs, ART Runtime, Android Framework, and sandboxed Apps — with a **one-click Style Toggle** between **Manga Ink Edition** (`+Red` / `Pure B&W`) and **Full-Color 3D Comic Edition**.
 
 - **Live GitHub Pages Site:** https://nighthawkk.github.io/android-under-the-hood/
+- **Download 8-Page Manga Comic Book + Cheat-Sheet PDF:** https://nighthawkk.github.io/android-under-the-hood/downloads/android-under-the-hood-manga-comic.pdf
+- **Download 1-Page Study Cheat-Sheet PDF:** https://nighthawkk.github.io/android-under-the-hood/downloads/android-under-the-hood-cheatsheet.pdf
 
 ## Key Features
 
