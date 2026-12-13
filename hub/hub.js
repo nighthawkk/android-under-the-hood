@@ -129,6 +129,8 @@
     }
   }
 
+  const HUB_THEME_KEY = "android_uth_hub_theme_v1";
+
   const hubState = {
     query: "",
     volFilter: "all",
@@ -136,14 +138,29 @@
     pureBw: false
   };
 
-  // Inherit theme preference from Vol. 01/02/03 if saved
-  for (const v of VOLUMES) {
-    const d = readJson(v.storageKey);
-    if (d && (d.visualTheme === "color" || d.visualTheme === "manga")) {
-      hubState.visualTheme = d.visualTheme;
-      hubState.pureBw = Boolean(d.pureBw);
-      break;
+  // Load saved Hub theme first, else inherit from Vol. 01/02/03
+  const savedHubTheme = readJson(HUB_THEME_KEY);
+  if (savedHubTheme && (savedHubTheme.visualTheme === "color" || savedHubTheme.visualTheme === "manga")) {
+    hubState.visualTheme = savedHubTheme.visualTheme;
+    hubState.pureBw = Boolean(savedHubTheme.pureBw);
+  } else {
+    for (const v of VOLUMES) {
+      const d = readJson(v.storageKey);
+      if (d && (d.visualTheme === "color" || d.visualTheme === "manga")) {
+        hubState.visualTheme = d.visualTheme;
+        hubState.pureBw = Boolean(d.pureBw);
+        break;
+      }
     }
+  }
+
+  function saveHubTheme() {
+    try {
+      window.localStorage.setItem(HUB_THEME_KEY, JSON.stringify({
+        visualTheme: hubState.visualTheme,
+        pureBw: hubState.pureBw
+      }));
+    } catch (_) { /* ignore */ }
   }
 
   const el = {
@@ -196,8 +213,10 @@
 
   function applyTheme() {
     const isColor = hubState.visualTheme === "color";
-    document.body.classList.toggle("theme-color-3d", isColor);
-    if (el.root) el.root.classList.toggle("pure-bw", !isColor && hubState.pureBw);
+    if (el.root) {
+      el.root.classList.toggle("is-color-3d", isColor);
+      el.root.classList.toggle("is-pure-bw", !isColor && hubState.pureBw);
+    }
     if (el.btnTheme) {
       el.btnTheme.textContent = isColor ? "Style: Color 3D" : "Style: Manga";
       el.btnTheme.setAttribute("aria-pressed", String(isColor));
@@ -326,6 +345,7 @@
   if (el.btnTheme) {
     el.btnTheme.addEventListener("click", () => {
       hubState.visualTheme = hubState.visualTheme === "color" ? "manga" : "color";
+      saveHubTheme();
       applyTheme();
     });
   }
@@ -333,6 +353,7 @@
   if (el.btnInk) {
     el.btnInk.addEventListener("click", () => {
       hubState.pureBw = !hubState.pureBw;
+      saveHubTheme();
       applyTheme();
     });
   }
