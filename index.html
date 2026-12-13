@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Android Unboxed 3D — Exploded Android Internals (Manga &amp; Color 3D)</title>
+  <meta name="description" content="Interactive 3D exploded atlas to Android 14-16 internals with one-click Manga Ink and Full-Color 3D Comic modes — orbit, zoom, explode hardware silicon, peel 5 OS decks, run Break Android! failure labs, and inspect AOSP paths &amp; ADB commands." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23FAF7F0' stroke='%230D0D0D' stroke-width='5'/%3E%3Cpolygon points='32,10 54,22 32,34 10,22' fill='%23FFFFFF' stroke='%230D0D0D' stroke-width='3.5'/%3E%3Cpolygon points='10,32 32,44 54,32 32,20' fill='%23D90429' stroke='%230D0D0D' stroke-width='3'/%3E%3Cpolygon points='10,42 32,54 54,42 32,30' fill='%230D0D0D' stroke='%230D0D0D' stroke-width='3'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="manga-root" id="manga-root">
+    <div class="manga-page-frame">
+      <!-- Top Tankobon Manga Masthead & Chapter Switcher -->
+      <header class="manga-masthead">
+        <div class="masthead-top">
+          <div class="brand-lockup">
+            <div class="volume-spine" aria-label="Volume 01 3D Android Atlas">
+              <span class="vol-vert"><span>V</span><span>O</span><span>L</span></span>
+              <span class="vol-num">01</span>
+            </div>
+            <div class="brand-titles">
+              <div class="brand-kicker" id="brand-kicker">SHONEN TECH ATLAS &middot; ANDROID INTERNALS</div>
+              <h1>Android Unboxed <span class="title-accent" id="brand-title-badge">MANGA</span></h1>
+              <p class="brand-subtitle">Drag to orbit, zoom &amp; explode every 3D layer from silicon to apps</p>
+            </div>
+          </div>
+
+          <div class="masthead-stats">
+            <div class="ink-stat" id="discovery-counter" aria-live="polite">
+              <span class="stat-kicker">EXPLORED</span>
+              <span class="stat-value" id="discovery-value">0/48</span>
+            </div>
+            <div class="ink-stat rank-stat" id="rank-badge">
+              <span class="stat-kicker">RANK:</span>
+              <span id="rank-value">NOVICE</span>
+            </div>
+          </div>
+
+          <div class="masthead-actions">
+            <button type="button" class="manga-btn manga-btn-sm manga-btn-cta" id="btn-story-mode">
+              Story Mode
+            </button>
+            <button type="button" class="manga-btn manga-btn-sm manga-btn-spot" id="btn-break-lab">
+              Break Android!
+            </button>
+            <button type="button" class="manga-btn manga-btn-sm" id="btn-cheatsheet">
+              Cheat-Sheet
+            </button>
+            <button type="button" class="manga-btn manga-btn-sm manga-btn-theme" id="btn-theme-style" aria-pressed="false" title="Switch between Manga Ink Edition and Full-Color 3D Comic Edition">
+              Style: Manga
+            </button>
+            <button type="button" class="manga-btn manga-btn-sm" id="btn-ink-mode" title="Toggle Shonen Crimson Spot-Ink vs Pure B&amp;W Tankobon">
+              Ink: +Red
+            </button>
+            <button type="button" class="manga-btn manga-btn-sm" id="btn-stack-map">
+              Index &amp; Search
+            </button>
+            <button type="button" class="manga-btn manga-btn-sm" id="btn-reassemble">
+              Reassemble
+            </button>
+          </div>
+        </div>
+
+        <nav class="chapter-nav" id="mode-nav" aria-label="Manga 3D chapters"></nav>
+      </header>
+
+      <!-- Guided 10-Scene Beginner Story Mode Bar (shown when active) -->
+      <section class="story-mode-bar" id="story-mode-bar" aria-label="Guided Manga Story Mode" hidden></section>
+
+      <!-- Interactive Break Android! Failure Simulators Panel (shown when active) -->
+      <section class="break-lab-panel" id="break-lab-panel" aria-label="Break Android Failure Simulators" hidden></section>
+
+      <!-- Main 2-Column Manga Spread -->
+      <main class="manga-spread">
+        <!-- Left Panel: Dramatic Speedline 3D Exploded Frame -->
+        <section class="manga-panel stage-panel" id="stage-panel" aria-labelledby="stage-title">
+          <div class="stage-header-bar">
+            <div class="stage-title-wrap">
+              <span class="chapter-stamp" id="stage-depth-tag">CH.00 &middot; EXTERIOR</span>
+              <h2 class="stage-title" id="stage-title">Ch.00 &middot; 3D Android Device</h2>
+            </div>
+            <div class="stage-header-right">
+              <span class="page-folio" id="page-folio">P.01</span>
+              <button type="button" class="manga-btn manga-btn-sm" id="btn-prev-mode">
+                &larr; Prev Ch.
+              </button>
+            </div>
+          </div>
+
+          <div class="manga-narration-strip">
+            <span class="narration-badge">NARRATION</span>
+            <span id="stage-narrator-text"></span>
+          </div>
+
+          <!-- 3D Camera, Zoom, Explode, Peel & Tracer Controls -->
+          <div class="controls-3d-bar" id="controls-3d-bar"></div>
+
+          <!-- Interactive 3D Manga Speedline Viewport -->
+          <div class="viewport-3d" id="viewport-3d" aria-label="Interactive 3D manga exploded view canvas">
+            <div class="speedline-backdrop" aria-hidden="true"></div>
+            <div class="manga-corner-stamp" id="viewport-arc-stamp" aria-hidden="true">ARC 00 &middot; EXTERIOR</div>
+            <div class="scene-scaler" id="scene-scaler">
+              <div class="scene-rig" id="scene-rig"></div>
+            </div>
+            <div class="callout-overlay" id="callout-overlay">
+              <svg class="callout-svg" id="callout-svg" aria-hidden="true"></svg>
+              <div id="callout-clouds"></div>
+            </div>
+            <div class="mobile-callout-pill" id="mobile-callout-pill"></div>
+            <div class="viewport-drag-hint" id="viewport-drag-hint">Drag to spin &middot; Scroll or +/- to zoom &middot; Click panels!</div>
+            <div class="viewport-zoom-hud" aria-label="Quick 3D zoom controls">
+              <button type="button" class="zoom-step-btn" id="hud-zoom-out" aria-label="Zoom out">&minus;</button>
+              <span class="viewport-zoom-pct" id="hud-zoom-pct">100%</span>
+              <button type="button" class="zoom-step-btn" id="hud-zoom-in" aria-label="Zoom in">+</button>
+              <button type="button" class="zoom-step-btn zoom-reset-btn" id="hud-zoom-reset" aria-label="Reset zoom and camera" title="Reset view">1:1</button>
+            </div>
+            <div class="sfx-layer" id="sfx-layer" aria-hidden="true"></div>
+          </div>
+
+          <!-- Boot Relay Strip (shown when Kernel layer or boot step is active) -->
+          <div class="boot-relay-strip" id="boot-relay-strip" hidden></div>
+
+          <div class="stage-footer-bar">
+            <span class="stage-hint" id="stage-hint">
+              Tip: Drag the 3D panel to orbit, scroll to zoom, or click any inked module!
+            </span>
+            <button type="button" class="manga-btn manga-btn-cta" id="btn-primary-cta">
+              KABOOM!! EXPLODE HARDWARE!
+            </button>
+          </div>
+        </section>
+
+        <!-- Right Panel: Progressive Manga Dialogue, Internals, AOSP Lab & Mastery Quiz -->
+        <aside class="manga-panel inspector-panel" id="inspector-panel" aria-live="polite">
+          <div class="inspector-header">
+            <span class="inspector-badge" id="inspector-badge">CH.00 &middot; OVERVIEW</span>
+            <span class="inspector-status" id="inspector-status">READ</span>
+          </div>
+
+          <h2 class="inspector-title" id="inspector-title">Android 5-Layer OS Inside</h2>
+
+          <div class="narrator-caption-box" id="inspector-narrator"></div>
+
+          <div class="manga-speech-balloon">
+            <div class="balloon-kicker" id="cloud-kicker">ANDROID INSIDE SAYS:</div>
+            <p class="balloon-copy" id="inspector-cloud"></p>
+          </div>
+
+          <!-- 3-Tab Progressive Manga Inspector Switcher -->
+          <div class="inspector-tabs" id="inspector-tabs" role="tablist" aria-label="Inspector sections">
+            <button
+              type="button"
+              class="inspector-tab is-active"
+              id="tab-btn-internals"
+              role="tab"
+              aria-selected="true"
+              aria-controls="tab-panel-internals"
+              data-inspector-tab="internals"
+            >
+              Internals
+            </button>
+            <button
+              type="button"
+              class="inspector-tab"
+              id="tab-btn-lab"
+              role="tab"
+              aria-selected="false"
+              aria-controls="tab-panel-lab"
+              data-inspector-tab="lab"
+            >
+              AOSP &amp; ADB Lab
+            </button>
+            <button
+              type="button"
+              class="inspector-tab"
+              id="tab-btn-quiz"
+              role="tab"
+              aria-selected="false"
+              aria-controls="tab-panel-quiz"
+              data-inspector-tab="quiz"
+            >
+              <span id="tab-quiz-label">Quiz (0/3)</span>
+            </button>
+          </div>
+
+          <!-- Tab 1: Deep Technical Internals -->
+          <div class="inspector-tab-panel" id="tab-panel-internals" role="tabpanel" aria-labelledby="tab-btn-internals">
+            <div class="trace-inspector-strip" id="trace-inspector-strip" hidden></div>
+
+            <section class="hood-box" aria-label="Technical internals">
+              <h3 class="hood-heading">UNDER THE HOOD (ANDROID 14-16)</h3>
+              <p class="hood-copy" id="inspector-internals"></p>
+            </section>
+
+            <section class="hood-box" id="specs-section" aria-label="Key specs and numbers" hidden>
+              <h3 class="hood-heading">KEY SPECS &amp; NUMBERS</h3>
+              <ul class="specs-list" id="inspector-specs"></ul>
+            </section>
+
+            <section class="hood-box" id="flow-section" aria-label="Execution flow" hidden>
+              <h3 class="hood-heading">EXECUTION FLOW</h3>
+              <div class="flow-chain" id="inspector-flow"></div>
+            </section>
+
+            <section class="hood-box" id="terms-section" aria-label="Key vocabulary">
+              <h3 class="hood-heading">KEY VOCABULARY</h3>
+              <div class="term-chips" id="inspector-terms"></div>
+            </section>
+
+            <div class="sensei-box">
+              <span class="sensei-label">SENSEI'S FIELD NOTE</span>
+              <span id="inspector-protip"></span>
+            </div>
+          </div>
+
+          <!-- Tab 2: AOSP & Kernel Paths + Copyable ADB / Perfetto Lab -->
+          <div class="inspector-tab-panel" id="tab-panel-lab" role="tabpanel" aria-labelledby="tab-btn-lab" hidden>
+            <section class="hood-box" aria-label="AOSP and kernel source paths">
+              <h3 class="hood-heading">AOSP &amp; KERNEL PATHS</h3>
+              <ul class="aosp-path-list" id="inspector-aosp-paths"></ul>
+            </section>
+
+            <section class="hood-box" aria-label="Developer ADB and Perfetto lab commands">
+              <h3 class="hood-heading">DEVELOPER ADB / PERFETTO LAB</h3>
+              <div class="adb-lab-list" id="inspector-adb-commands"></div>
+            </section>
+          </div>
+
+          <!-- Tab 3: Multi-Question Chapter Mastery Quiz Deck -->
+          <div class="inspector-tab-panel" id="tab-panel-quiz" role="tabpanel" aria-labelledby="tab-btn-quiz" hidden>
+            <section class="quiz-box" id="quiz-box" aria-label="Chapter mastery quiz"></section>
+          </div>
+        </aside>
+      </main>
+    </div>
+
+    <!-- Searchable Encyclopedia Index Modal -->
+    <div class="stack-modal-backdrop" id="stack-modal-backdrop" hidden>
+      <div class="stack-modal" id="stack-modal" role="dialog" aria-modal="true" aria-labelledby="stack-modal-title">
+        <div class="modal-head">
+          <div>
+            <span class="modal-kicker">INDEX &middot; ENCYCLOPEDIA DIRECTORY</span>
+            <h2 id="stack-modal-title">Android 3D Manga Index &amp; Search</h2>
+          </div>
+          <button type="button" class="manga-btn manga-btn-sm manga-btn-spot" id="btn-close-modal" aria-label="Close manga index">
+            Close &times;
+          </button>
+        </div>
+
+        <p class="modal-lead">
+          Search across all 48 components, boot stages, AOSP paths, and ADB commands — or jump straight into any chapter or architecture deck.
+        </p>
+
+        <div class="modal-search-row">
+          <label for="index-search-input" class="sr-only">Search 48 components, AOSP paths, or adb commands</label>
+          <input
+            type="search"
+            id="index-search-input"
+            class="index-search-input"
+            placeholder="Search 48 components, AOSP paths, or adb commands..."
+            autocomplete="off"
+          />
+          <button type="button" class="manga-btn manga-btn-sm" id="btn-clear-search" hidden>
+            Clear
+          </button>
+        </div>
+        <div class="modal-search-meta" id="modal-search-meta"></div>
+
+        <div class="modal-progress-bar">
+          <span class="modal-progress-meta" id="modal-progress-meta">Saved locally: 1/48 explored</span>
+          <button type="button" class="manga-btn manga-btn-sm" id="btn-reset-progress">
+            Reset Saved Progress
+          </button>
+        </div>
+
+        <div class="stack-cutaway-list" id="stack-cutaway-list"></div>
+      </div>
+    </div>
+
+    <!-- Printable & Exportable 1-Page Manga Study Cheat-Sheet Modal -->
+    <div class="stack-modal-backdrop cheatsheet-backdrop" id="cheatsheet-modal-backdrop" hidden>
+      <div class="stack-modal cheatsheet-modal" id="cheatsheet-modal" role="dialog" aria-modal="true" aria-labelledby="cheatsheet-modal-title">
+        <div class="modal-head cheatsheet-no-print">
+          <div>
+            <span class="modal-kicker">STUDY REFERENCE &middot; 1-PAGE EDITION</span>
+            <h2 id="cheatsheet-modal-title">Manga Android Internals Cheat-Sheet</h2>
+          </div>
+          <div class="cheatsheet-actions">
+            <button type="button" class="manga-btn manga-btn-sm manga-btn-cta" id="btn-print-cheatsheet">
+              Print / Save PDF
+            </button>
+            <button type="button" class="manga-btn manga-btn-sm" id="btn-copy-cheatsheet-md">
+              Copy Markdown
+            </button>
+            <button type="button" class="manga-btn manga-btn-sm" id="btn-download-cheatsheet-md">
+              Download .md
+            </button>
+            <button type="button" class="manga-btn manga-btn-sm manga-btn-spot" id="btn-close-cheatsheet" aria-label="Close cheat-sheet">
+              Close &times;
+            </button>
+          </div>
+        </div>
+
+        <div class="cheatsheet-body" id="cheatsheet-body"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script src="labs.js"></script>
+</body>
+</html>

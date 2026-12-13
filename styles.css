@@ -1,0 +1,3467 @@
+/* ==========================================================================
+   Android Unboxed: Manga 3D — Authentic Manga Tankobon Stylesheet
+   Pure Vanilla CSS · Halftone Screentones · Shuchusen Speedlines · 3D Ink
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #EFECE4;
+  color: #0D0D0D;
+  -webkit-font-smoothing: antialiased;
+}
+
+.manga-root {
+  --ink: #0D0D0D;
+  --ink-mid: #2B2B2B;
+  --ink-muted: #525252;
+  --paper: #FAF8F2;
+  --paper-tone: #EFECE2;
+  --pure-white: #FFFFFF;
+  --spot: #D90429;
+  --spot-ink: #FFFFFF;
+  --spot-soft: #FFE4E8;
+  --tone-dot-sm: radial-gradient(rgba(13, 13, 13, 0.14) 1px, transparent 1px);
+  --tone-dot-md: radial-gradient(rgba(13, 13, 13, 0.24) 1.35px, transparent 1.35px);
+  --tone-hatch: repeating-linear-gradient(-45deg, rgba(13, 13, 13, 0.09) 0 1.5px, transparent 1.5px 6px);
+
+  --font-manga: 'Impact', 'Haettenschweiler', 'Arial Narrow Bold', 'Franklin Gothic Heavy', sans-serif;
+  --font-body: 'Trebuchet MS', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
+
+  --scene-scale: 1;
+
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink);
+  min-height: 100vh;
+  background-color: var(--paper-tone);
+  background-image: var(--tone-dot-sm);
+  background-size: 8px 8px;
+  padding: 14px 16px 32px;
+  overflow-x: clip;
+}
+
+/* Pure Monochrome Tankobon Mode (toggled via Masthead "Ink: Pure B&W") */
+.manga-root.is-pure-bw {
+  --spot: #0D0D0D;
+  --spot-ink: #FFFFFF;
+  --spot-soft: #E8E5DC;
+}
+
+.manga-page-frame {
+  max-width: 1380px;
+  margin: 0 auto;
+  background: var(--pure-white);
+  border: 4px solid var(--ink);
+  box-shadow: 0 0 0 2px var(--pure-white), 0 0 0 6px var(--ink), 10px 10px 0 rgba(13, 13, 13, 0.85);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ---------- Manga Tankobon Masthead & Chapter Bar ---------- */
+.manga-masthead {
+  background: var(--paper);
+  background-image: var(--tone-dot-sm);
+  background-size: 6px 6px;
+  border: 3px solid var(--ink);
+  box-shadow: 5px 5px 0 var(--ink);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.masthead-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.volume-spine {
+  background: var(--ink);
+  color: var(--pure-white);
+  border: 2.5px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--spot);
+  padding: 5px 6px;
+  min-width: 34px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.vol-vert {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 900;
+  line-height: 1.04;
+  letter-spacing: 0.04em;
+}
+
+.vol-num {
+  background: var(--spot);
+  color: var(--spot-ink);
+  font-family: var(--font-manga);
+  font-size: 0.76rem;
+  padding: 1px 5px;
+  letter-spacing: 0.05em;
+  line-height: 1.1;
+}
+
+.brand-titles {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+}
+
+.brand-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.brand-titles h1 {
+  margin: 0;
+  font-family: var(--font-manga);
+  font-size: clamp(1.38rem, 2.5vw, 2.02rem);
+  letter-spacing: 0.05em;
+  line-height: 1.05;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.title-accent {
+  display: inline-block;
+  background: var(--spot);
+  color: var(--spot-ink);
+  padding: 0 8px;
+  margin-left: 4px;
+  border: 2.5px solid var(--ink);
+  transform: skewX(-10deg);
+}
+
+.brand-subtitle {
+  margin: 3px 0 0;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--ink-mid);
+}
+
+.masthead-stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.ink-stat {
+  background: var(--pure-white);
+  border: 2.5px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  padding: 4px 10px;
+  font-size: 0.81rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ink-stat.rank-stat {
+  background: var(--ink);
+  color: var(--pure-white);
+}
+
+.stat-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.stat-value {
+  font-family: var(--font-mono);
+  font-weight: 800;
+}
+
+.masthead-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ---------- Ink-Sharp Manga Buttons ---------- */
+.manga-btn {
+  appearance: none;
+  border: 3px solid var(--ink);
+  box-shadow: 3.5px 3.5px 0 var(--ink);
+  background: var(--pure-white);
+  color: var(--ink);
+  font-family: var(--font-manga);
+  font-size: 0.92rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 7px 14px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.12s ease, color 0.12s ease;
+}
+
+.manga-btn:hover {
+  transform: translate(-1.5px, -1.5px);
+  box-shadow: 5px 5px 0 var(--ink);
+  background: var(--paper-tone);
+}
+
+.manga-btn:active {
+  transform: translate(2.5px, 2.5px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+.manga-btn:focus-visible {
+  outline: 3px solid var(--spot);
+  outline-offset: 2px;
+}
+
+.manga-btn-spot {
+  background: var(--spot);
+  color: var(--spot-ink);
+}
+
+.manga-btn-spot:hover {
+  background: var(--ink);
+  color: var(--pure-white);
+}
+
+.manga-btn-cta {
+  background: var(--ink);
+  color: var(--pure-white);
+  box-shadow: 4px 4px 0 var(--spot);
+}
+
+.manga-btn-cta:hover {
+  background: var(--spot);
+  color: var(--spot-ink);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+
+.manga-btn-sm {
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: 0.79rem;
+  padding: 5px 10px;
+  border-width: 2.5px;
+  box-shadow: 2.5px 2.5px 0 var(--ink);
+  text-transform: none;
+}
+
+.manga-btn[disabled] {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.manga-btn[hidden] {
+  display: none !important;
+}
+
+/* ---------- Chapter Switcher Bar ---------- */
+.chapter-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  white-space: nowrap;
+  padding: 2px 2px 4px;
+  scrollbar-width: thin;
+}
+
+.chapter-step {
+  appearance: none;
+  border: 2.5px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  background: var(--pure-white);
+  color: var(--ink);
+  padding: 6px 12px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: 0.84rem;
+  flex-shrink: 0;
+  transition: transform 0.1s ease, background-color 0.12s ease;
+}
+
+.chapter-step:hover {
+  transform: translateY(-2px);
+  background: var(--paper-tone);
+}
+
+.chapter-step.is-active {
+  background: var(--ink);
+  color: var(--pure-white);
+  box-shadow: 4px 4px 0 var(--spot);
+  transform: translate(-1px, -1px);
+}
+
+.chapter-num {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 900;
+  padding: 1px 5px;
+  background: var(--ink);
+  color: var(--pure-white);
+}
+
+.chapter-step.is-active .chapter-num {
+  background: var(--spot);
+  color: var(--spot-ink);
+}
+
+.chapter-count {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1.5px solid var(--ink);
+  padding: 0 5px;
+}
+
+/* ---------- Main 2-Column Manga Spread (Crisp Gutter) ---------- */
+.manga-spread {
+  display: grid;
+  grid-template-columns: minmax(0, 1.58fr) minmax(320px, 0.82fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.manga-panel {
+  background: var(--pure-white);
+  border: 3.5px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--ink);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+}
+
+/* ---------- Left Panel: 3D Manga Stage Header & Narration ---------- */
+.stage-header-bar {
+  background: var(--ink);
+  color: var(--pure-white);
+  border-bottom: 3px solid var(--ink);
+  padding: 9px 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.stage-title-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  min-width: 0;
+  flex: 1 1 220px;
+}
+
+.chapter-stamp {
+  background: var(--spot);
+  color: var(--spot-ink);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  padding: 2px 8px;
+  border: 2px solid var(--pure-white);
+  text-transform: uppercase;
+}
+
+.stage-title {
+  margin: 0;
+  font-family: var(--font-manga);
+  font-size: 1.26rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--pure-white);
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
+.stage-header-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.page-folio {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 900;
+  color: var(--ink);
+  background: var(--pure-white);
+  border: 2px solid var(--pure-white);
+  padding: 2px 7px;
+}
+
+.manga-narration-strip {
+  background: var(--paper);
+  background-image: var(--tone-hatch);
+  border-bottom: 3px solid var(--ink);
+  padding: 8px 14px;
+  font-size: 0.89rem;
+  font-weight: 800;
+  color: var(--ink);
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+}
+
+.narration-badge {
+  background: var(--ink);
+  color: var(--pure-white);
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  padding: 2px 7px;
+  flex-shrink: 0;
+}
+
+/* ---------- 3D Controls Bar: Camera, Zoom, Explode & Peel ---------- */
+.controls-3d-bar {
+  background: var(--paper-tone);
+  border-bottom: 3px solid var(--ink);
+  padding: 8px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.controls-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.pill-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.mini-pill {
+  appearance: none;
+  border: 2px solid var(--ink);
+  box-shadow: 2px 2px 0 var(--ink);
+  background: var(--pure-white);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: 0.77rem;
+  padding: 4px 9px;
+  cursor: pointer;
+  transition: transform 0.1s ease, background-color 0.12s ease, color 0.12s ease;
+}
+
+.mini-pill:hover {
+  transform: translateY(-1px);
+  background: var(--paper-tone);
+}
+
+.mini-pill.is-active {
+  background: var(--ink);
+  color: var(--pure-white);
+  box-shadow: 3px 3px 0 var(--spot);
+  transform: translate(-1px, -1px);
+}
+
+.slider-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--pure-white);
+  border: 2px solid var(--ink);
+  box-shadow: 2px 2px 0 var(--ink);
+  padding: 3px 8px;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.slider-control input[type="range"] {
+  width: 92px;
+  accent-color: var(--spot);
+  cursor: pointer;
+}
+
+.zoom-step-btn {
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.94rem;
+  font-weight: 900;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.zoom-step-btn:hover {
+  background: var(--ink);
+  color: var(--pure-white);
+}
+
+.zoom-step-btn:active {
+  transform: scale(0.94);
+}
+
+.zoom-reset-btn {
+  width: auto;
+  padding: 0 6px;
+  font-size: 0.7rem;
+}
+
+/* ---------- Interactive 3D Manga Speedline Viewport ---------- */
+.viewport-3d {
+  position: relative;
+  width: 100%;
+  height: 580px;
+  perspective: 1500px;
+  overflow: hidden;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+  background-color: var(--pure-white);
+  background-image: var(--tone-dot-sm);
+  background-size: 10px 10px;
+}
+
+.viewport-3d.is-dragging {
+  cursor: grabbing;
+}
+
+/* Shuchusen Dramatic Radial Manga Speedlines Around Stage Perimeter */
+.speedline-backdrop {
+  position: absolute;
+  inset: -40px;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.42;
+  background: repeating-conic-gradient(
+    from 0deg at 50% 50%,
+    rgba(13, 13, 13, 0.24) 0deg 0.45deg,
+    transparent 0.45deg 4.6deg,
+    rgba(13, 13, 13, 0.14) 4.6deg 4.95deg,
+    transparent 4.95deg 9.4deg
+  );
+  -webkit-mask-image: radial-gradient(ellipse 48% 48% at 50% 50%, transparent 45%, rgba(0, 0, 0, 0.9) 85%, #000 100%);
+  mask-image: radial-gradient(ellipse 48% 48% at 50% 50%, transparent 45%, rgba(0, 0, 0, 0.9) 85%, #000 100%);
+}
+
+/* Manga Arc Watermark Stamp inside top-center of 3D stage */
+.manga-corner-stamp {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  pointer-events: none;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  background: rgba(255, 255, 255, 0.9);
+  border: 1.5px solid var(--ink);
+  padding: 2px 10px;
+  white-space: nowrap;
+}
+
+/* Floating Quick Zoom HUD inside bottom-right of 3D viewport */
+.viewport-zoom-hud {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 14;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 2.5px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  padding: 4px 6px;
+}
+
+.viewport-zoom-pct {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 800;
+  min-width: 40px;
+  text-align: center;
+}
+
+.viewport-drag-hint {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 2px solid var(--ink);
+  box-shadow: 2.5px 2.5px 0 var(--ink);
+  padding: 3px 9px;
+  font-size: 0.73rem;
+  font-weight: 800;
+  pointer-events: none;
+  z-index: 12;
+  white-space: nowrap;
+}
+
+.scene-scaler {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  z-index: 4;
+  transform-style: preserve-3d;
+  transform: scale(var(--scene-scale));
+}
+
+.scene-rig {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.viewport-3d.is-dragging .scene-rig,
+.viewport-3d.is-auto-orbit .scene-rig,
+.viewport-3d.is-zooming .scene-rig {
+  transition: none;
+}
+
+/* Screentone Architectural Floor Shadow */
+.stage-floor-shadow {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--sw, 360px);
+  height: var(--sh, 230px);
+  margin-left: calc(var(--sw, 360px) / -2);
+  margin-top: calc(var(--sh, 230px) / -2);
+  border-radius: 30px;
+  background-image: radial-gradient(rgba(13, 13, 13, 0.32) 1.5px, transparent 1.5px);
+  background-size: 6px 6px;
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 35%, transparent 72%);
+  mask-image: radial-gradient(ellipse at center, #000 35%, transparent 72%);
+  pointer-events: none;
+}
+
+/* ---------- Stepped Rounded 3D Ink Plates ---------- */
+.slab-3d {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--w);
+  height: var(--h);
+  margin-left: calc(var(--w) / -2);
+  margin-top: calc(var(--h) / -2);
+  transform-style: preserve-3d;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease;
+  cursor: pointer;
+}
+
+.viewport-3d.is-sliding .slab-3d {
+  transition: opacity 0.3s ease;
+}
+
+.slab-3d.is-peeled-away {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.slab-3d.is-behind {
+  opacity: 0.22;
+  pointer-events: none;
+}
+
+.slab-slice {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--r, 24px);
+  border: 2.5px solid var(--ink);
+  pointer-events: none;
+  backface-visibility: visible;
+}
+
+.slab-face-front,
+.slab-face-back {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--r, 24px);
+  border: 3px solid var(--ink);
+  backface-visibility: hidden;
+  transform-style: preserve-3d;
+}
+
+.slab-face-front {
+  transform: translateZ(calc(var(--d) / 2));
+}
+
+.slab-face-back {
+  transform: rotateY(180deg) translateZ(calc(var(--d) / 2));
+}
+
+.slab-face-back:empty {
+  pointer-events: none;
+}
+
+.slab-3d.is-selected > .slab-face-front {
+  box-shadow: 0 0 0 4px var(--spot);
+}
+
+.slab-3d.is-active-tracer > .slab-face-front {
+  box-shadow: 0 0 0 5px var(--spot), 0 0 0 8px var(--ink);
+}
+
+/* ---------- 3D Side Hardware Buttons on Manga Smartphone ---------- */
+.phone-side-button {
+  position: absolute;
+  width: 6px;
+  border-radius: 2px;
+  border: 2px solid var(--ink);
+  background: var(--pure-white);
+  transform-style: preserve-3d;
+}
+
+/* ---------- Manga Inked Smartphone Front & Back ---------- */
+.phone-front-bezel {
+  width: 100%;
+  height: 100%;
+  border-radius: 30px;
+  background: #0D0D0D;
+  padding: 9px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  transform-style: preserve-3d;
+}
+
+.phone-oled-screen {
+  width: 100%;
+  height: 100%;
+  border-radius: 22px;
+  border: 2px solid #0D0D0D;
+  background-color: #FFFFFF;
+  background-image: radial-gradient(rgba(13, 13, 13, 0.12) 1px, transparent 1px);
+  background-size: 6px 6px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.phone-back-shell {
+  width: 100%;
+  height: 100%;
+  border-radius: 30px;
+  background-color: #171717;
+  background-image: repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.05) 0 2px, transparent 2px 7px);
+  padding: 16px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  color: #FFFFFF;
+  position: relative;
+  transform-style: preserve-3d;
+}
+
+.camera-visor-3d {
+  width: 100%;
+  height: 54px;
+  border-radius: 14px;
+  background: #0D0D0D;
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 5px 0 rgba(0, 0, 0, 0.55);
+  transform: translateZ(7px);
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 0 10px;
+}
+
+.lens-optic {
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 34% 32%, #FFFFFF 0 20%, #3F3F46 24%, #0D0D0D 60%);
+  border: 2.5px solid #FFFFFF;
+}
+
+.lens-flash {
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  border: 2px solid var(--spot);
+}
+
+/* ---------- Raised 3D Inked Chips & Architecture Modules ---------- */
+.chip-3d {
+  position: absolute;
+  width: var(--cw);
+  height: var(--ch);
+  transform-style: preserve-3d;
+  transform: translateZ(10px);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  cursor: pointer;
+}
+
+.chip-3d:hover {
+  transform: translateZ(20px);
+}
+
+.chip-3d.is-selected {
+  transform: translateZ(24px);
+}
+
+.chip-3d.is-active-tracer {
+  transform: translateZ(28px);
+}
+
+.chip-shadow {
+  position: absolute;
+  inset: 2px;
+  border-radius: 5px;
+  background-image: radial-gradient(rgba(13, 13, 13, 0.42) 1.2px, transparent 1.2px);
+  background-size: 4px 4px;
+  background-color: rgba(13, 13, 13, 0.14);
+  transform: translate3d(3px, 4px, -9px);
+  pointer-events: none;
+}
+
+.chip-face {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border: 2px solid var(--ink);
+  backface-visibility: hidden;
+}
+
+.chip-face-right,
+.chip-face-left,
+.chip-face-front,
+.chip-face-back {
+  pointer-events: none;
+}
+
+.chip-face-top {
+  width: var(--cw);
+  height: var(--ch);
+  margin-left: calc(var(--cw) / -2);
+  margin-top: calc(var(--ch) / -2);
+  transform: translateZ(calc(var(--cd) / 2));
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 5px;
+  text-align: center;
+  background: var(--chip-bg, #FFFFFF);
+}
+
+.chip-3d.is-selected .chip-face-top {
+  background: var(--ink);
+  color: var(--pure-white);
+  border: 3px solid var(--spot);
+}
+
+.chip-3d.is-selected .chip-title,
+.chip-3d.is-selected .chip-sub {
+  color: var(--pure-white);
+}
+
+.chip-3d.is-active-tracer .chip-face-top {
+  background: var(--spot);
+  color: var(--spot-ink);
+  border: 3px solid var(--ink);
+}
+
+.chip-3d.is-active-tracer .chip-title,
+.chip-3d.is-active-tracer .chip-sub {
+  color: var(--spot-ink);
+}
+
+.chip-face-right {
+  width: var(--cd);
+  height: var(--ch);
+  margin-left: calc(var(--cd) / -2);
+  margin-top: calc(var(--ch) / -2);
+  transform: rotateY(90deg) translateZ(calc(var(--cw) / 2));
+  background: var(--chip-side, #262626);
+}
+
+.chip-face-left {
+  width: var(--cd);
+  height: var(--ch);
+  margin-left: calc(var(--cd) / -2);
+  margin-top: calc(var(--ch) / -2);
+  transform: rotateY(-90deg) translateZ(calc(var(--cw) / 2));
+  background: var(--chip-side, #262626);
+}
+
+.chip-face-front {
+  width: var(--cw);
+  height: var(--cd);
+  margin-left: calc(var(--cw) / -2);
+  margin-top: calc(var(--cd) / -2);
+  transform: rotateX(-90deg) translateZ(calc(var(--ch) / 2));
+  background: var(--chip-side-dark, #0D0D0D);
+}
+
+.chip-face-back {
+  width: var(--cw);
+  height: var(--cd);
+  margin-left: calc(var(--cw) / -2);
+  margin-top: calc(var(--cd) / -2);
+  transform: rotateX(90deg) translateZ(calc(var(--ch) / 2));
+  background: var(--chip-side-dark, #0D0D0D);
+}
+
+.chip-face-top > * {
+  pointer-events: none;
+}
+
+.chip-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 2px;
+}
+
+.chip-title {
+  font-family: var(--font-manga);
+  font-size: 11.5px;
+  line-height: 1.08;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+}
+
+.chip-sub {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 800;
+  color: var(--ink-muted);
+  margin-top: 1px;
+}
+
+.chip-dive-tag {
+  margin-top: 4px;
+  background: var(--spot);
+  color: var(--spot-ink);
+  border: 2px solid var(--ink);
+  font-family: var(--font-manga);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  padding: 1px 6px;
+  pointer-events: auto;
+}
+
+/* Sumi-Inked IC Chips on Hardware PCB (Crisp White Top on Jet-Black Board!) */
+.ic-chip .chip-face-top {
+  background: #FFFFFF;
+  background-image: radial-gradient(rgba(13, 13, 13, 0.08) 1px, transparent 1px);
+  background-size: 5px 5px;
+  border: 2.5px solid #0D0D0D;
+  color: #0D0D0D;
+}
+
+.ic-chip .chip-title {
+  color: #0D0D0D;
+  font-size: 12px;
+}
+
+.ic-chip .chip-sub {
+  color: #404040;
+}
+
+.ic-chip.is-selected .chip-face-top {
+  background: #0D0D0D;
+  background-image: none;
+  border: 3px solid var(--spot);
+  box-shadow: 0 0 0 2px #FFFFFF;
+}
+
+.ic-chip.is-selected .chip-title {
+  color: #FFFFFF;
+}
+
+.ic-chip.is-selected .chip-sub {
+  color: #E5E5E5;
+}
+
+/* ---------- Hardware Slab Surfaces ---------- */
+.slab-surface {
+  width: 100%;
+  height: 100%;
+  border-radius: calc(var(--r, 24px) - 3px);
+  position: relative;
+  transform-style: preserve-3d;
+}
+
+.pcb-surface {
+  background: #141414;
+  padding: 10px;
+}
+
+.pcb-bg-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+/* ---------- Manga 5-Deck Screentone Architecture Tower ---------- */
+.arch-deck-surface {
+  width: 100%;
+  height: 100%;
+  border-radius: calc(var(--r, 14px) - 3px);
+  padding: 9px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  position: relative;
+  transform-style: preserve-3d;
+}
+
+/* 5 Distinct Authentic Manga Screentone Textures for Decks 05 -> 01 */
+.deck-tone-apps {
+  background-color: #FFFFFF;
+  background-image: radial-gradient(rgba(13, 13, 13, 0.08) 1px, transparent 1px);
+  background-size: 9px 9px;
+}
+
+.deck-tone-framework {
+  background-color: #FAF8F2;
+  background-image: radial-gradient(rgba(13, 13, 13, 0.16) 1.15px, transparent 1.15px);
+  background-size: 6px 6px;
+}
+
+.deck-tone-hal {
+  background-color: #F4F1EA;
+  background-image: repeating-linear-gradient(-45deg, rgba(13, 13, 13, 0.1) 0 1.5px, transparent 1.5px 6px);
+}
+
+.deck-tone-kernel {
+  background-color: #EAE6DC;
+  background-image: radial-gradient(rgba(13, 13, 13, 0.26) 1.4px, transparent 1.4px);
+  background-size: 5px 5px;
+}
+
+.deck-tone-hw {
+  background-color: #F2EFE7;
+  background-image:
+    linear-gradient(rgba(13, 13, 13, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(13, 13, 13, 0.12) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+.arch-deck-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  background: var(--deck-hdr-bg, #0D0D0D);
+  color: var(--deck-hdr-ink, #FFFFFF);
+  border: 2.5px solid var(--ink);
+  padding: 3px 8px;
+  box-shadow: 2.5px 2.5px 0 var(--ink);
+}
+
+.arch-deck-title {
+  font-family: var(--font-manga);
+  font-size: 12px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--deck-hdr-ink, #FFFFFF);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.arch-deck-badge {
+  background: var(--deck-badge-bg, #FFFFFF);
+  color: var(--deck-badge-ink, #0D0D0D);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 900;
+  padding: 1px 5px;
+  border: 1.5px solid var(--ink);
+  text-transform: uppercase;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Protruding Left-Edge Manga Layer Tab on each Architecture Deck */
+.deck-edge-tab {
+  position: absolute;
+  left: -98px;
+  top: 66%;
+  transform: translateY(-50%) translateZ(4px);
+  width: 94px;
+  background: var(--deck-tab-bg, #0D0D0D);
+  color: var(--deck-tab-ink, #FFFFFF);
+  border: 2.5px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  padding: 5px 5px;
+  text-align: center;
+  font-family: var(--font-manga);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  line-height: 1.15;
+  white-space: nowrap;
+  pointer-events: auto;
+}
+
+.deck-edge-tier {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 900;
+  margin-right: 4px;
+  padding: 0 3px;
+  background: var(--spot);
+  color: var(--spot-ink);
+  vertical-align: 1px;
+}
+
+.deck-wing-labels {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 900;
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.85);
+  border-bottom: 1.5px dashed var(--ink);
+  padding: 1px 6px;
+  text-transform: uppercase;
+}
+
+.deck-modules-grid {
+  position: relative;
+  flex: 1;
+  transform-style: preserve-3d;
+}
+
+/* ---------- Guide Rods, Inked Binder Bus Rails & Manga Signal Beacon ---------- */
+.guide-rod {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 2px;
+  height: var(--rod-len, 400px);
+  margin-left: -1px;
+  margin-top: calc(var(--rod-len, 400px) / -2);
+  border-left: 2px dashed rgba(13, 13, 13, 0.36);
+  pointer-events: none;
+  transform-style: preserve-3d;
+}
+
+.binder-rail {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 6px;
+  height: var(--pillar-len, 420px);
+  margin-left: -3px;
+  margin-top: calc(var(--pillar-len, 420px) / -2);
+  background: repeating-linear-gradient(180deg, #0D0D0D 0 10px, #FFFFFF 10px 18px);
+  border: 1.5px solid #0D0D0D;
+  pointer-events: none;
+  opacity: 0.78;
+}
+
+.signal-beacon {
+  position: absolute;
+  left: 0;
+  top: 0;
+  min-width: 112px;
+  height: 38px;
+  padding: 0 10px;
+  margin-left: -56px;
+  margin-top: -19px;
+  background: var(--spot);
+  color: var(--spot-ink);
+  border: 3px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-manga);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  pointer-events: none;
+  transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.anchor-3d {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  pointer-events: none;
+}
+
+/* ---------- Live SVG Leader Lines & Floating Manga Speech Callouts ---------- */
+.callout-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+  overflow: hidden;
+}
+
+.callout-overlay.is-hidden {
+  display: none;
+}
+
+.callout-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.floating-cloud {
+  position: absolute;
+  width: 168px;
+  background: var(--pure-white);
+  border: 2.5px solid var(--ink);
+  border-radius: 18px;
+  box-shadow: 3.5px 3.5px 0 var(--ink);
+  padding: 6px 9px;
+  pointer-events: auto;
+  cursor: pointer;
+  text-align: left;
+  transition: transform 0.14s ease, border-color 0.14s ease;
+}
+
+.floating-cloud:hover {
+  transform: translateY(-2px);
+}
+
+.floating-cloud.is-selected {
+  border-color: var(--spot);
+  border-width: 3px;
+  background: var(--paper);
+  box-shadow: 4px 4px 0 var(--spot);
+}
+
+.floating-cloud-title {
+  display: inline-block;
+  background: var(--ink);
+  color: var(--pure-white);
+  padding: 1px 6px;
+  font-family: var(--font-manga);
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+  margin-bottom: 3px;
+}
+
+.floating-cloud.is-selected .floating-cloud-title {
+  background: var(--spot);
+  color: var(--spot-ink);
+}
+
+.floating-cloud-text {
+  margin: 0;
+  font-size: 11.5px;
+  font-weight: 800;
+  line-height: 1.24;
+  color: var(--ink);
+}
+
+.mobile-callout-pill {
+  display: none;
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  right: 8px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 2.5px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 800;
+  z-index: 11;
+  pointer-events: none;
+}
+
+/* ---------- Boot Relay Strip ---------- */
+.boot-relay-strip {
+  background: var(--paper);
+  background-image: var(--tone-dot-sm);
+  background-size: 6px 6px;
+  border-top: 3px solid var(--ink);
+  padding: 8px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.boot-relay-head {
+  font-family: var(--font-manga);
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.boot-relay-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.boot-pill {
+  appearance: none;
+  border: 2px solid var(--ink);
+  box-shadow: 2px 2px 0 var(--ink);
+  background: var(--pure-white);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: 0.78rem;
+  padding: 4px 8px;
+  cursor: pointer;
+}
+
+.boot-pill:hover {
+  background: var(--paper-tone);
+}
+
+.boot-pill.is-active {
+  background: var(--spot);
+  color: var(--spot-ink);
+  border-color: var(--ink);
+}
+
+/* ---------- Stage Footer & English Manga SFX Burst ---------- */
+.stage-footer-bar {
+  background: var(--paper-tone);
+  border-top: 3px solid var(--ink);
+  padding: 10px 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.stage-hint {
+  font-size: 0.83rem;
+  font-weight: 700;
+  color: var(--ink-mid);
+}
+
+.sfx-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+  overflow: hidden;
+}
+
+.sfx-burst {
+  background: var(--pure-white);
+  color: var(--spot);
+  border: 4px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--ink);
+  font-family: var(--font-manga);
+  font-size: clamp(1.45rem, 3.3vw, 2.25rem);
+  letter-spacing: 0.06em;
+  padding: 10px 22px;
+  text-transform: uppercase;
+  text-shadow: 2px 2px 0 var(--ink);
+  animation: sfxMangaPop 0.78s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* ---------- Right Panel: Progressive Manga Inspector ---------- */
+.inspector-panel {
+  background: var(--paper);
+  background-image: var(--tone-dot-sm);
+  background-size: 7px 7px;
+  padding: 14px;
+  gap: 12px;
+}
+
+.inspector-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 10px;
+  border-bottom: 3px solid var(--ink);
+}
+
+.inspector-badge {
+  background: var(--ink);
+  color: var(--pure-white);
+  border: 2px solid var(--ink);
+  box-shadow: 2.5px 2.5px 0 var(--spot);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+}
+
+.inspector-status {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 900;
+  background: var(--pure-white);
+  border: 2px solid var(--ink);
+  padding: 2px 8px;
+  text-transform: uppercase;
+}
+
+.inspector-title {
+  margin: 0;
+  font-family: var(--font-manga);
+  font-size: 1.5rem;
+  letter-spacing: 0.04em;
+  line-height: 1.12;
+  color: var(--ink);
+}
+
+/* Sharp Double-Border Manga Narration Box */
+.narrator-caption-box {
+  background: var(--pure-white);
+  border: 3px solid var(--ink);
+  box-shadow: inset 0 0 0 2px var(--pure-white), inset 0 0 0 3.5px var(--ink), 4px 4px 0 var(--ink);
+  padding: 9px 12px;
+  font-weight: 800;
+  font-size: 0.89rem;
+}
+
+/* Authentic Manga Speech Balloon */
+.manga-speech-balloon {
+  position: relative;
+  background: var(--pure-white);
+  border: 3.5px solid var(--ink);
+  border-radius: 30px / 24px;
+  box-shadow: 5px 5px 0 var(--ink);
+  padding: 14px 16px;
+}
+
+.manga-speech-balloon::before {
+  content: "";
+  position: absolute;
+  top: -15px;
+  left: 28px;
+  width: 24px;
+  height: 24px;
+  background: var(--pure-white);
+  border-top: 3.5px solid var(--ink);
+  border-left: 3.5px solid var(--ink);
+  transform: rotate(45deg);
+}
+
+.balloon-kicker {
+  font-family: var(--font-manga);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--spot);
+  margin-bottom: 4px;
+}
+
+.balloon-copy {
+  margin: 0;
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.52;
+}
+
+/* ---------- 3-Tab Progressive Manga Inspector Switcher ---------- */
+.inspector-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.inspector-tab {
+  appearance: none;
+  border: 2.5px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  background: var(--pure-white);
+  color: var(--ink);
+  font-family: var(--font-manga);
+  font-size: 0.84rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 7px 6px;
+  cursor: pointer;
+  text-align: center;
+  transition: transform 0.1s ease, background-color 0.12s ease, color 0.12s ease;
+}
+
+.inspector-tab:hover {
+  background: var(--paper-tone);
+  transform: translateY(-1px);
+}
+
+.inspector-tab.is-active {
+  background: var(--ink);
+  color: var(--pure-white);
+  box-shadow: 3.5px 3.5px 0 var(--spot);
+  transform: translate(-1px, -1px);
+}
+
+.inspector-tab:focus-visible {
+  outline: 3px solid var(--spot);
+  outline-offset: 2px;
+}
+
+.inspector-tab-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.inspector-tab-panel[hidden] {
+  display: none;
+}
+
+/* ---------- Mode 3 Active Trace Inspector Strip ---------- */
+.trace-inspector-strip {
+  background: var(--pure-white);
+  border: 3px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--spot);
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.trace-inspector-strip[hidden] {
+  display: none;
+}
+
+.trace-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.trace-budget-badge {
+  display: block;
+  background: var(--spot);
+  color: var(--spot-ink);
+  border: 2px solid var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 900;
+  padding: 4px 8px;
+  letter-spacing: 0.03em;
+  line-height: 1.4;
+}
+
+.trace-budget-badge .inline-code {
+  background: var(--pure-white);
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+.trace-step-path {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 800;
+  background: var(--paper-tone);
+  border: 1.5px solid var(--ink);
+  padding: 4px 8px;
+  word-break: break-all;
+}
+
+/* ---------- Technical Cutaway Boxes ---------- */
+.hood-box {
+  background: var(--pure-white);
+  border: 3px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  padding: 11px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hood-box[hidden] {
+  display: none;
+}
+
+.hood-heading {
+  margin: 0;
+  font-family: var(--font-manga);
+  font-size: 0.92rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink);
+  border-bottom: 2px dashed var(--ink);
+  padding-bottom: 4px;
+}
+
+.hood-copy {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--ink-mid);
+  line-height: 1.54;
+}
+
+/* Key Specs & Numbers Inked Bullet List */
+.specs-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.specs-list li {
+  position: relative;
+  padding-left: 16px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.42;
+}
+
+.specs-list li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 7px;
+  width: 7px;
+  height: 7px;
+  background: var(--spot);
+  border: 1.5px solid var(--ink);
+  transform: rotate(45deg);
+}
+
+/* Horizontal Inked Manga Execution Flow Chain */
+.flow-chain {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.flow-node {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  box-shadow: 2px 2px 0 var(--ink);
+  padding: 4px 8px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.25;
+}
+
+.flow-node-btn {
+  appearance: none;
+  cursor: pointer;
+}
+
+.flow-node-btn:hover {
+  background: var(--paper-tone);
+}
+
+.flow-node.is-active {
+  background: var(--ink);
+  color: var(--pure-white);
+  box-shadow: 2.5px 2.5px 0 var(--spot);
+}
+
+.flow-step-idx {
+  display: inline-block;
+  background: var(--ink);
+  color: var(--pure-white);
+  font-size: 0.68rem;
+  padding: 0 4px;
+  line-height: 1.3;
+}
+
+.flow-node.is-active .flow-step-idx {
+  background: var(--spot);
+  color: var(--spot-ink);
+}
+
+.flow-arrow {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 900;
+  color: var(--spot);
+  user-select: none;
+}
+
+.term-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.term-chip {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 800;
+  background: var(--paper-tone);
+  border: 2px solid var(--ink);
+  padding: 2px 8px;
+}
+
+.inline-code {
+  font-family: var(--font-mono);
+  font-size: 0.87em;
+  font-weight: 800;
+  background: var(--paper-tone);
+  border: 1.5px solid var(--ink);
+  padding: 0 4px;
+}
+
+/* Sensei's Field Note Box with Diagonal Pen-Hatch Margin */
+.sensei-box {
+  background: var(--pure-white);
+  background-image: linear-gradient(90deg, var(--ink) 0 6px, transparent 6px), var(--tone-hatch);
+  border: 2.5px solid var(--ink);
+  box-shadow: 3.5px 3.5px 0 var(--ink);
+  padding: 10px 12px 10px 16px;
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.sensei-label {
+  font-family: var(--font-manga);
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--spot);
+  display: block;
+  margin-bottom: 3px;
+}
+
+/* ---------- Tab 2: AOSP Paths & Copyable ADB / Perfetto Lab ---------- */
+.aosp-path-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.aosp-path-item {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 800;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  border-left: 5px solid var(--ink);
+  padding: 5px 8px;
+  word-break: break-all;
+  color: var(--ink);
+}
+
+.aosp-path-item.is-active-path {
+  border-left-color: var(--spot);
+  background: var(--paper-tone);
+}
+
+.adb-lab-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.adb-card {
+  background: var(--paper);
+  border: 2.5px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.adb-card-head {
+  background: var(--ink);
+  color: var(--pure-white);
+  padding: 6px 8px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.adb-cmd-code {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: var(--pure-white);
+  word-break: break-word;
+  line-height: 1.4;
+  flex: 1;
+}
+
+.adb-copy-btn {
+  appearance: none;
+  border: 2px solid var(--pure-white);
+  background: var(--pure-white);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.adb-copy-btn:hover {
+  background: var(--spot);
+  color: var(--spot-ink);
+  border-color: var(--pure-white);
+}
+
+.adb-copy-btn.is-copied {
+  background: var(--spot);
+  color: var(--spot-ink);
+}
+
+.adb-card-note {
+  padding: 7px 9px;
+  font-size: 0.81rem;
+  font-weight: 700;
+  color: var(--ink-mid);
+  background: var(--pure-white);
+  border-top: 2px solid var(--ink);
+}
+
+.lab-empty-note {
+  margin: 0;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+/* ---------- Tab 3: Multi-Question Chapter Mastery Quiz Deck ---------- */
+.quiz-box {
+  background: var(--pure-white);
+  border: 3px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.quiz-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.quiz-tag {
+  background: var(--ink);
+  color: var(--pure-white);
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  padding: 2px 7px;
+  text-transform: uppercase;
+}
+
+.quiz-score-badge {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 900;
+  padding: 2px 8px;
+  border: 2px solid var(--ink);
+  background: var(--paper-tone);
+  color: var(--ink);
+}
+
+.quiz-score-badge.is-all-clear {
+  background: var(--spot);
+  color: var(--spot-ink);
+}
+
+.quiz-nav-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.quiz-pill {
+  appearance: none;
+  border: 2px solid var(--ink);
+  box-shadow: 2px 2px 0 var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 900;
+  padding: 3px 9px;
+  cursor: pointer;
+}
+
+.quiz-pill.is-active {
+  background: var(--ink);
+  color: var(--pure-white);
+  box-shadow: 2.5px 2.5px 0 var(--spot);
+}
+
+.quiz-pill.is-solved {
+  border-color: var(--ink);
+  background: var(--spot);
+  color: var(--spot-ink);
+}
+
+.quiz-pill.is-solved.is-active {
+  box-shadow: 2.5px 2.5px 0 var(--ink);
+}
+
+.quiz-question {
+  margin: 0;
+  font-weight: 800;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.quiz-options {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.quiz-option {
+  appearance: none;
+  text-align: left;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  padding: 8px 10px;
+  font-family: var(--font-body);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--ink);
+  cursor: pointer;
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+}
+
+.quiz-opt-letter {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 900;
+  background: var(--pure-white);
+  color: var(--ink);
+  border: 1.5px solid var(--ink);
+  padding: 0 5px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.quiz-option:hover {
+  background: var(--ink);
+  color: var(--pure-white);
+}
+
+.quiz-option.is-correct {
+  background: var(--ink);
+  color: var(--pure-white);
+  border-color: var(--spot);
+  box-shadow: 3px 3px 0 var(--spot);
+}
+
+.quiz-option.is-correct .quiz-opt-letter {
+  background: var(--spot);
+  color: var(--spot-ink);
+  border-color: var(--pure-white);
+}
+
+.quiz-option.is-wrong {
+  background: var(--spot-soft);
+  text-decoration: line-through;
+}
+
+.quiz-feedback {
+  font-size: 0.84rem;
+  font-weight: 800;
+  padding: 8px 10px;
+  border: 2px solid var(--ink);
+  background: var(--paper-tone);
+  line-height: 1.45;
+}
+
+.quiz-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 4px;
+  border-top: 2px dashed var(--ink);
+}
+
+.quiz-progress-label {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 900;
+  color: var(--ink-muted);
+}
+
+/* ---------- Searchable Encyclopedia Index Modal ---------- */
+.stack-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(13, 13, 13, 0.78);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 50;
+}
+
+.stack-modal-backdrop[hidden] {
+  display: none;
+}
+
+.stack-modal {
+  width: 100%;
+  max-width: 800px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--pure-white);
+  background-image: var(--tone-dot-sm);
+  background-size: 7px 7px;
+  border: 4px solid var(--ink);
+  box-shadow: 10px 10px 0 var(--ink);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 3px solid var(--ink);
+  padding-bottom: 10px;
+}
+
+.modal-kicker {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 900;
+  color: var(--spot);
+  letter-spacing: 0.08em;
+}
+
+.modal-head h2 {
+  margin: 0;
+  font-family: var(--font-manga);
+  font-size: 1.42rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.modal-lead {
+  margin: 0;
+  font-weight: 700;
+  font-size: 0.89rem;
+}
+
+.modal-search-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.index-search-input {
+  flex: 1;
+  min-width: 0;
+  background: var(--pure-white);
+  border: 3px solid var(--ink);
+  box-shadow: 3.5px 3.5px 0 var(--ink);
+  padding: 9px 12px;
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.index-search-input::placeholder {
+  color: var(--ink-muted);
+  font-weight: 700;
+}
+
+.index-search-input:focus {
+  outline: none;
+  border-color: var(--spot);
+  box-shadow: 4px 4px 0 var(--spot);
+}
+
+.modal-search-meta {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 900;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.modal-section-heading {
+  font-family: var(--font-manga);
+  font-size: 0.88rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: var(--ink);
+  color: var(--pure-white);
+  padding: 3px 9px;
+  display: inline-block;
+  align-self: flex-start;
+  margin-top: 4px;
+}
+
+.stack-cutaway-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.stack-layer-card {
+  appearance: none;
+  width: 100%;
+  text-align: left;
+  border: 3px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  padding: 10px 14px;
+  cursor: pointer;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-family: var(--font-body);
+  background: var(--pure-white);
+  color: var(--ink);
+}
+
+.stack-layer-card:hover {
+  background: var(--ink);
+  color: var(--pure-white);
+  box-shadow: 4px 4px 0 var(--spot);
+}
+
+.stack-layer-card:hover .stack-layer-meta {
+  background: var(--spot);
+  color: var(--spot-ink);
+  border-color: var(--pure-white);
+}
+
+.stack-layer-card:hover .search-match-tag {
+  background: var(--pure-white);
+  color: var(--ink);
+}
+
+.stack-layer-body {
+  flex: 1 1 260px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.stack-layer-title {
+  font-family: var(--font-manga);
+  font-size: 1.04rem;
+  letter-spacing: 0.04em;
+  display: block;
+}
+
+.stack-layer-sub {
+  font-size: 0.83rem;
+  font-weight: 700;
+}
+
+.search-match-tag {
+  display: inline-block;
+  align-self: flex-start;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 900;
+  background: var(--paper-tone);
+  color: var(--ink);
+  border: 1.5px solid var(--ink);
+  padding: 1px 6px;
+  margin-top: 2px;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.stack-layer-meta {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 900;
+  background: var(--paper-tone);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  padding: 3px 9px;
+  flex-shrink: 0;
+}
+
+.search-empty-state {
+  background: var(--pure-white);
+  border: 3px dashed var(--ink);
+  padding: 18px;
+  text-align: center;
+  font-weight: 800;
+  font-size: 0.9rem;
+}
+
+@keyframes sfxMangaPop {
+  0% { transform: scale(0.35) rotate(-11deg) skewX(-6deg); opacity: 0; }
+  25% { transform: scale(1.12) rotate(-4deg) skewX(-6deg); opacity: 1; }
+  72% { transform: scale(1) rotate(-3deg) skewX(-6deg); opacity: 1; }
+  100% { transform: scale(1.22) rotate(0deg) skewX(-4deg); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- Responsive Breakpoints ---------- */
+@media (max-width: 1040px) {
+  .manga-root {
+    --scene-scale: 0.84;
+  }
+
+  .manga-spread {
+    grid-template-columns: 1fr;
+  }
+
+  .viewport-3d {
+    height: 490px;
+  }
+}
+
+@media (max-width: 640px) {
+  .manga-root {
+    --scene-scale: 0.56;
+    padding: 8px 8px 22px;
+  }
+
+  .manga-page-frame {
+    padding: 10px;
+    border-width: 3px;
+    box-shadow: 0 0 0 2px var(--pure-white), 0 0 0 5px var(--ink);
+  }
+
+  .masthead-top {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .viewport-3d {
+    height: 420px;
+  }
+
+  .scene-scaler {
+    top: 53%;
+  }
+
+  .callout-overlay {
+    display: none;
+  }
+
+  .mobile-callout-pill {
+    display: block;
+  }
+
+  .viewport-drag-hint {
+    display: none;
+  }
+
+  .stage-title {
+    font-size: 1.05rem;
+  }
+
+  .inspector-panel {
+    padding: 12px;
+  }
+
+  .inspector-title {
+    font-size: 1.3rem;
+  }
+}
+
+/* ==========================================================================
+   GUIDED STORY MODE BAR, BREAK ANDROID! FAILURE LABS & PRINTABLE CHEAT-SHEET
+   ========================================================================== */
+
+.manga-btn.is-active-tool {
+  background: var(--spot);
+  color: var(--spot-ink);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+/* ---------- Guided 10-Scene Story Mode Strip ---------- */
+.story-mode-bar,
+.break-lab-panel {
+  background: var(--pure-white);
+  border: 3.5px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--ink);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.story-mode-bar[hidden],
+.break-lab-panel[hidden] {
+  display: none;
+}
+
+.story-mode-bar {
+  background-image: var(--tone-dot-sm);
+  background-size: 7px 7px;
+}
+
+.story-bar-top,
+.break-lab-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.story-meta-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.story-badge {
+  background: var(--ink);
+  color: var(--pure-white);
+  font-family: var(--font-manga);
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  padding: 2px 9px;
+  border: 2px solid var(--ink);
+  box-shadow: 2.5px 2.5px 0 var(--spot);
+}
+
+.story-badge.break-badge {
+  background: var(--spot);
+  color: var(--spot-ink);
+  box-shadow: 2.5px 2.5px 0 var(--ink);
+}
+
+.story-act {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 900;
+  color: var(--spot);
+  letter-spacing: 0.05em;
+}
+
+.story-counter {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 900;
+  background: var(--paper-tone);
+  border: 2px solid var(--ink);
+  padding: 1px 7px;
+}
+
+.story-dots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.story-dot {
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--ink);
+  background: var(--pure-white);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 900;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.story-dot.is-done {
+  background: var(--paper-tone);
+}
+
+.story-dot.is-current {
+  background: var(--spot);
+  color: var(--spot-ink);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.story-progress-track {
+  height: 7px;
+  width: 100%;
+  background: var(--paper-tone);
+  border: 2px solid var(--ink);
+  overflow: hidden;
+}
+
+.story-progress-fill {
+  height: 100%;
+  background: var(--spot);
+  transition: width 0.25s ease;
+}
+
+.story-body-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--pure-white);
+  border: 2.5px solid var(--ink);
+  padding: 10px 12px;
+}
+
+.story-copy-wrap {
+  flex: 1 1 360px;
+  min-width: 0;
+}
+
+.story-scene-title {
+  margin: 0 0 3px;
+  font-family: var(--font-manga);
+  font-size: 1.15rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.story-scene-copy {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--ink-mid);
+}
+
+.story-nav-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ---------- Break Android! Failure Simulators ---------- */
+.break-lab-panel {
+  background-color: var(--paper);
+  background-image: var(--tone-hatch);
+}
+
+.break-sim-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.break-lab-body {
+  background: var(--pure-white);
+  border: 2.5px solid var(--ink);
+  padding: 12px;
+}
+
+.sim-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+
+.sim-head-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.sim-title {
+  margin: 0;
+  font-family: var(--font-manga);
+  font-size: 1.08rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.sim-desc {
+  margin: 0 0 8px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--ink-mid);
+}
+
+.sim-status {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 900;
+  padding: 2px 8px;
+  border: 2px solid var(--ink);
+  text-transform: uppercase;
+}
+
+.sim-status-ok {
+  background: var(--pure-white);
+  color: var(--ink);
+}
+
+.sim-status-warn {
+  background: var(--paper-tone);
+  color: var(--ink);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.sim-status-crit {
+  background: var(--spot);
+  color: var(--spot-ink);
+  box-shadow: 2.5px 2.5px 0 var(--ink);
+}
+
+.sim-slider-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 0.83rem;
+}
+
+.sim-slider-row input[type="range"] {
+  flex: 1 1 180px;
+  accent-color: var(--spot);
+  cursor: pointer;
+}
+
+.sim-preset-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.sim-meter-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.79rem;
+  font-weight: 800;
+  margin-bottom: 5px;
+}
+
+.sim-meter-track {
+  position: relative;
+  height: 22px;
+  background: var(--paper-tone);
+  border: 2.5px solid var(--ink);
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.sim-meter-fill {
+  height: 100%;
+  background: var(--ink);
+  transition: width 0.2s ease, background-color 0.2s ease;
+}
+
+.sim-meter-fill.is-danger {
+  background: var(--spot);
+}
+
+.sim-meter-threshold {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--spot);
+  transform: translateX(-1.5px);
+}
+
+.sim-callout {
+  border: 2.5px solid var(--ink);
+  padding: 7px 10px;
+  font-size: 0.84rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.sim-fix-line {
+  font-size: 0.81rem;
+  font-weight: 700;
+  color: var(--ink-mid);
+  background: var(--paper);
+  border-left: 4px solid var(--ink);
+  padding: 5px 9px;
+}
+
+/* LMKD Process Kill Board */
+.lmkd-board {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.lmkd-proc-row {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 8px;
+  border: 2px solid var(--ink);
+  background: var(--pure-white);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.lmkd-proc-row.proc-frozen {
+  background: var(--paper-tone);
+  border-style: dashed;
+}
+
+.lmkd-proc-row.proc-killed {
+  background: var(--spot-soft);
+  border-color: var(--spot);
+  text-decoration: line-through;
+  opacity: 0.82;
+}
+
+.proc-adj {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  background: var(--ink);
+  color: var(--pure-white);
+  padding: 1px 5px;
+  text-align: center;
+}
+
+.proc-role {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--ink-muted);
+}
+
+.proc-badge {
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  font-weight: 900;
+  padding: 1px 5px;
+  border: 1.5px solid var(--ink);
+  background: var(--pure-white);
+  text-decoration: none;
+}
+
+.lmkd-proc-row.proc-killed .proc-badge {
+  background: var(--spot);
+  color: var(--spot-ink);
+}
+
+/* 120Hz FrameTimeline Bar */
+.jank-timeline-track {
+  position: relative;
+  height: 36px;
+  display: flex;
+  align-items: stretch;
+  background: var(--paper-tone);
+  border: 2.5px solid var(--ink);
+  margin: 18px 0 10px;
+}
+
+.jank-seg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 900;
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 0 3px;
+}
+
+.jank-seg-ui {
+  background: var(--ink);
+  color: var(--pure-white);
+}
+
+.jank-seg-sync {
+  background: #737373;
+}
+
+.jank-seg-gpu {
+  background: repeating-linear-gradient(-45deg, #0D0D0D 0 4px, #FFFFFF 4px 8px);
+  color: var(--ink);
+  text-shadow: 0 0 4px #FFFFFF, 0 0 4px #FFFFFF;
+}
+
+.jank-seg-gpu.is-over {
+  background: var(--spot);
+  color: var(--spot-ink);
+  text-shadow: none;
+}
+
+.jank-deadline-line {
+  position: absolute;
+  top: -18px;
+  bottom: -4px;
+  width: 3px;
+  background: var(--spot);
+  pointer-events: none;
+}
+
+.jank-deadline-line span {
+  position: absolute;
+  top: -2px;
+  left: 5px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 900;
+  color: var(--spot);
+  white-space: nowrap;
+}
+
+/* Binder Queue Chips */
+.binder-queue-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 8px;
+}
+
+.binder-chip {
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  font-weight: 800;
+  border: 2px solid var(--ink);
+  background: var(--pure-white);
+  padding: 2px 7px;
+}
+
+.binder-chip.is-async {
+  background: var(--paper-tone);
+  border-style: dashed;
+}
+
+/* Saved Progress Strip inside Index Modal */
+.modal-progress-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: var(--paper-tone);
+  border: 2px solid var(--ink);
+  padding: 7px 10px;
+}
+
+.modal-progress-meta {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+/* ---------- 1-Page Printable / Exportable Manga Cheat-Sheet Modal ---------- */
+.cheatsheet-modal {
+  max-width: 980px;
+}
+
+.cheatsheet-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.cheatsheet-body {
+  background: var(--pure-white);
+  border: 3px solid var(--ink);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cs-print-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+  border-bottom: 3px solid var(--ink);
+  padding-bottom: 8px;
+}
+
+.cs-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 900;
+  color: var(--spot);
+  letter-spacing: 0.08em;
+}
+
+.cs-title {
+  margin: 2px 0 0;
+  font-family: var(--font-manga);
+  font-size: 1.4rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.cs-progress-stamp {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 900;
+  background: var(--ink);
+  color: var(--pure-white);
+  padding: 3px 8px;
+}
+
+.cs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.cs-card {
+  border: 2.5px solid var(--ink);
+  padding: 9px 11px;
+  background: var(--paper);
+}
+
+.cs-card-wide {
+  grid-column: 1 / -1;
+}
+
+.cs-card h4 {
+  margin: 0 0 6px;
+  font-family: var(--font-manga);
+  font-size: 0.94rem;
+  letter-spacing: 0.05em;
+  border-bottom: 2px solid var(--ink);
+  padding-bottom: 3px;
+}
+
+.cs-list {
+  margin: 0;
+  padding-left: 17px;
+  font-size: 0.8rem;
+  line-height: 1.42;
+}
+
+.cs-list li {
+  margin-bottom: 4px;
+}
+
+.cs-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.78rem;
+}
+
+.cs-table th,
+.cs-table td {
+  border: 1.5px solid var(--ink);
+  padding: 3px 6px;
+  text-align: left;
+}
+
+.cs-table th {
+  background: var(--ink);
+  color: var(--pure-white);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+}
+
+.cs-cmd-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.cs-cmd-grid code {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 800;
+  background: var(--pure-white);
+  border: 1.5px solid var(--ink);
+  padding: 3px 6px;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 860px) {
+  .sim-grid,
+  .cs-grid,
+  .cs-cmd-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .lmkd-proc-row {
+    grid-template-columns: 64px minmax(0, 1fr) auto;
+  }
+
+  .proc-role {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   FULL-COLOR 3D COMIC EDITION (One-Click Toggle: .manga-root.is-color-3d)
+   ========================================================================== */
+.manga-btn-theme {
+  background: var(--paper);
+  border-style: solid;
+}
+
+.manga-root.is-color-3d {
+  --ink: #141414;
+  --ink-mid: #273244;
+  --ink-muted: #475569;
+  --paper: #FFFDF5;
+  --paper-tone: #F5ECDA;
+  --pure-white: #FFFFFF;
+  --spot: #FF595E;
+  --spot-ink: #FFFFFF;
+  --spot-soft: #FFE4E6;
+  --comic-yellow: #FFE14D;
+  --comic-green: #3DDC84;
+  --comic-green-deep: #147D45;
+  --comic-blue: #3B82F6;
+  --comic-cyan: #38BDF8;
+  --comic-amber: #FF9F1C;
+  --comic-teal: #14B8A6;
+  --comic-navy: #1E293B;
+
+  background-color: #F5ECDA;
+  background-image: radial-gradient(rgba(30, 41, 59, 0.11) 1.15px, transparent 1.15px);
+  background-size: 12px 12px;
+}
+
+.manga-root.is-color-3d .manga-page-frame {
+  border-radius: 14px;
+  background: #FFFDF5;
+  box-shadow: 0 0 0 2px #FFFDF5, 0 0 0 6px var(--ink), 10px 10px 0 rgba(20, 20, 20, 0.85);
+}
+
+.manga-root.is-color-3d .manga-masthead {
+  background: linear-gradient(135deg, #FFFDF5 0%, #FEF3C7 100%);
+  border-radius: 10px;
+}
+
+.manga-root.is-color-3d .volume-spine {
+  background: var(--comic-navy);
+  box-shadow: 3px 3px 0 var(--comic-green);
+  border-radius: 6px;
+}
+
+.manga-root.is-color-3d .vol-num {
+  background: var(--comic-green);
+  color: var(--ink);
+}
+
+.manga-root.is-color-3d .title-accent {
+  background: var(--comic-green);
+  color: var(--ink);
+  box-shadow: 2.5px 2.5px 0 var(--ink);
+}
+
+.manga-root.is-color-3d .ink-stat {
+  border-radius: 8px;
+}
+
+.manga-root.is-color-3d .ink-stat.rank-stat {
+  background: var(--comic-navy);
+  color: var(--comic-yellow);
+}
+
+.manga-root.is-color-3d .manga-btn {
+  border-radius: 8px;
+}
+
+.manga-root.is-color-3d .manga-btn-cta {
+  background: var(--comic-green);
+  color: var(--ink);
+  box-shadow: 3.5px 3.5px 0 var(--ink);
+}
+
+.manga-root.is-color-3d .manga-btn-cta:hover {
+  background: var(--comic-yellow);
+  color: var(--ink);
+}
+
+.manga-root.is-color-3d .manga-btn-spot {
+  background: var(--spot);
+  color: #FFFFFF;
+}
+
+.manga-root.is-color-3d .manga-btn-spot:hover {
+  background: var(--comic-navy);
+  color: var(--comic-yellow);
+}
+
+.manga-root.is-color-3d .manga-btn-theme {
+  background: var(--comic-yellow);
+  color: var(--ink);
+  box-shadow: 3px 3px 0 var(--comic-blue);
+}
+
+.manga-root.is-color-3d .chapter-step {
+  border-radius: 8px;
+}
+
+.manga-root.is-color-3d .chapter-step.is-active {
+  background: var(--comic-blue);
+  color: #FFFFFF;
+  box-shadow: 4px 4px 0 var(--comic-yellow);
+}
+
+.manga-root.is-color-3d .chapter-step.is-active .chapter-num {
+  background: var(--comic-yellow);
+  color: var(--ink);
+}
+
+.manga-root.is-color-3d .manga-panel {
+  border-radius: 12px;
+}
+
+.manga-root.is-color-3d .stage-header-bar {
+  background: var(--comic-navy);
+}
+
+.manga-root.is-color-3d .chapter-stamp {
+  background: var(--comic-yellow);
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+.manga-root.is-color-3d .page-folio {
+  background: var(--comic-cyan);
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+.manga-root.is-color-3d .manga-narration-strip {
+  background: var(--comic-yellow);
+  background-image: none;
+  color: var(--ink);
+}
+
+.manga-root.is-color-3d .narration-badge {
+  background: var(--comic-navy);
+  color: var(--comic-yellow);
+  border-radius: 4px;
+}
+
+.manga-root.is-color-3d .controls-3d-bar {
+  background: #F5ECDA;
+}
+
+.manga-root.is-color-3d .mini-pill {
+  border-radius: 999px;
+}
+
+.manga-root.is-color-3d .mini-pill.is-active {
+  background: var(--comic-blue);
+  color: #FFFFFF;
+  box-shadow: 3px 3px 0 var(--comic-yellow);
+}
+
+.manga-root.is-color-3d .slider-control {
+  border-radius: 8px;
+}
+
+.manga-root.is-color-3d .slider-control input[type="range"] {
+  accent-color: var(--comic-blue);
+}
+
+.manga-root.is-color-3d .viewport-3d {
+  background:
+    radial-gradient(circle at 50% 42%, #F0F9FF 0%, #E0F2FE 62%, #BAE6FD 100%);
+}
+
+.manga-root.is-color-3d .speedline-backdrop {
+  opacity: 0;
+}
+
+.manga-root.is-color-3d .manga-corner-stamp {
+  background: var(--comic-yellow);
+  color: var(--ink);
+  border-color: var(--ink);
+  border-radius: 999px;
+}
+
+.manga-root.is-color-3d .phone-oled-screen {
+  background: linear-gradient(180deg, #E0F7FA 0%, #F0FDF4 100%);
+}
+
+.manga-root.is-color-3d .phone-back-shell {
+  background: linear-gradient(160deg, #1E293B 0%, #0F172A 100%);
+}
+
+.manga-root.is-color-3d .camera-visor-3d {
+  background: #0F172A;
+  border-color: #94A3B8;
+}
+
+.manga-root.is-color-3d .lens-optic {
+  background: radial-gradient(circle at 34% 32%, #7DD3FC 0 18%, #1E293B 32%, #020617 68%);
+  border-color: #CBD5E1;
+}
+
+.manga-root.is-color-3d .lens-flash {
+  background: #FEF08A;
+  border-color: #F59E0B;
+}
+
+/* Emerald PCB & Dark-Metallic Silicon IC Chips in Color 3D Mode */
+.manga-root.is-color-3d .pcb-surface {
+  background: linear-gradient(155deg, #147A4F 0%, #0F5E3C 55%, #09452C 100%);
+}
+
+.manga-root.is-color-3d .ic-chip .chip-face-top {
+  background: linear-gradient(155deg, #273244 0%, #141A24 100%);
+  background-image: linear-gradient(155deg, #273244 0%, #141A24 100%);
+  border: 2.5px solid #94A3B8;
+  color: #FFFFFF;
+}
+
+.manga-root.is-color-3d .ic-chip .chip-title {
+  color: #FFFFFF;
+}
+
+.manga-root.is-color-3d .ic-chip .chip-sub {
+  color: #7DD3FC;
+}
+
+.manga-root.is-color-3d .ic-chip.is-selected .chip-face-top {
+  background: linear-gradient(155deg, #147D45 0%, #0F5E3C 100%);
+  border: 3px solid var(--comic-yellow);
+  box-shadow: 0 0 0 2px var(--ink);
+}
+
+.manga-root.is-color-3d .ic-chip.is-selected .chip-sub {
+  color: var(--comic-yellow);
+}
+
+.manga-root.is-color-3d .chip-dive-tag {
+  background: var(--comic-yellow);
+  color: var(--ink);
+  border-radius: 4px;
+}
+
+/* 5 Full-Color Pastel Architecture Decks */
+.manga-root.is-color-3d .deck-tone-apps {
+  background-color: #E7FAF7;
+  background-image: radial-gradient(rgba(20, 184, 166, 0.14) 1px, transparent 1px);
+  background-size: 9px 9px;
+}
+
+.manga-root.is-color-3d .deck-tone-framework {
+  background-color: #EBF3FF;
+  background-image: radial-gradient(rgba(59, 130, 246, 0.14) 1px, transparent 1px);
+  background-size: 8px 8px;
+}
+
+.manga-root.is-color-3d .deck-tone-hal {
+  background-color: #FFF0F1;
+  background-image: radial-gradient(rgba(255, 89, 94, 0.14) 1px, transparent 1px);
+  background-size: 8px 8px;
+}
+
+.manga-root.is-color-3d .deck-tone-kernel {
+  background-color: #FFF6E5;
+  background-image: radial-gradient(rgba(255, 159, 28, 0.16) 1px, transparent 1px);
+  background-size: 8px 8px;
+}
+
+.manga-root.is-color-3d .deck-tone-hw {
+  background-color: #EAF7FF;
+  background-image:
+    linear-gradient(rgba(56, 189, 248, 0.16) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56, 189, 248, 0.16) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+.manga-root.is-color-3d .arch-deck-header,
+.manga-root.is-color-3d .deck-edge-tab {
+  border-radius: 6px;
+}
+
+.manga-root.is-color-3d .deck-edge-tier {
+  background: var(--comic-yellow);
+  color: var(--ink);
+  border: 1px solid var(--ink);
+}
+
+.manga-root.is-color-3d .chip-3d:not(.ic-chip).is-selected .chip-face-top {
+  background: var(--comic-yellow);
+  color: var(--ink);
+  border: 3px solid var(--comic-blue);
+}
+
+.manga-root.is-color-3d .chip-3d:not(.ic-chip).is-selected .chip-title,
+.manga-root.is-color-3d .chip-3d:not(.ic-chip).is-selected .chip-sub {
+  color: var(--ink);
+}
+
+.manga-root.is-color-3d .chip-3d.is-active-tracer .chip-face-top {
+  background: var(--spot);
+  color: #FFFFFF;
+  border: 3px solid var(--comic-yellow);
+}
+
+.manga-root.is-color-3d .binder-rail {
+  background: repeating-linear-gradient(180deg, #38BDF8 0 10px, #FFE14D 10px 18px);
+  border-color: var(--ink);
+}
+
+.manga-root.is-color-3d .signal-beacon {
+  background: var(--comic-yellow);
+  color: var(--ink);
+  border-radius: 8px;
+}
+
+.manga-root.is-color-3d .floating-cloud {
+  background: #FFFDF5;
+}
+
+.manga-root.is-color-3d .floating-cloud-title {
+  background: var(--comic-navy);
+  color: var(--comic-yellow);
+  border-radius: 4px;
+}
+
+.manga-root.is-color-3d .floating-cloud.is-selected {
+  background: #FEF9C3;
+  border-color: var(--comic-blue);
+  box-shadow: 4px 4px 0 var(--comic-blue);
+}
+
+.manga-root.is-color-3d .floating-cloud.is-selected .floating-cloud-title {
+  background: var(--comic-blue);
+  color: #FFFFFF;
+}
+
+.manga-root.is-color-3d .sfx-burst {
+  background: var(--comic-yellow);
+  color: var(--spot);
+  border-radius: 10px;
+}
+
+/* Color 3D Inspector, Story Mode & Failure Labs Polish */
+.manga-root.is-color-3d .inspector-panel {
+  background: #FFFDF5;
+  background-image: none;
+}
+
+.manga-root.is-color-3d .inspector-badge {
+  background: var(--comic-blue);
+  color: #FFFFFF;
+  box-shadow: 2.5px 2.5px 0 var(--comic-yellow);
+  border-radius: 6px;
+}
+
+.manga-root.is-color-3d .narrator-caption-box {
+  background: #FEF9C3;
+  box-shadow: 4px 4px 0 var(--ink);
+  border-radius: 8px;
+}
+
+.manga-root.is-color-3d .balloon-kicker {
+  color: var(--comic-green-deep);
+}
+
+.manga-root.is-color-3d .inspector-tab {
+  border-radius: 8px;
+}
+
+.manga-root.is-color-3d .inspector-tab.is-active {
+  background: var(--comic-blue);
+  color: #FFFFFF;
+  box-shadow: 3.5px 3.5px 0 var(--comic-yellow);
+}
+
+.manga-root.is-color-3d .hood-box {
+  border-radius: 10px;
+}
+
+.manga-root.is-color-3d .specs-list li::before {
+  background: var(--comic-green);
+}
+
+.manga-root.is-color-3d .sensei-box {
+  background: #ECFDF5;
+  border-color: var(--comic-green-deep);
+  border-radius: 8px;
+}
+
+.manga-root.is-color-3d .sensei-label {
+  background: var(--comic-green-deep);
+  color: #FFFFFF;
+}
+
+.manga-root.is-color-3d .story-mode-bar {
+  background: linear-gradient(135deg, #FEF9C3 0%, #ECFDF5 100%);
+  border-radius: 10px;
+}
+
+.manga-root.is-color-3d .break-lab-panel {
+  background: linear-gradient(135deg, #FFF1F2 0%, #FFFDF5 100%);
+  border-radius: 10px;
+}
+
+/* ---------- Clean Monochrome Manga Print Rules (@media print) ---------- */
+@media print {
+  body,
+  html,
+  .manga-root {
+    background: #FFFFFF !important;
+    padding: 0 !important;
+  }
+
+  .manga-page-frame,
+  .stack-modal-backdrop:not(.cheatsheet-backdrop),
+  .cheatsheet-no-print {
+    display: none !important;
+  }
+
+  .cheatsheet-backdrop {
+    position: static !important;
+    background: #FFFFFF !important;
+    padding: 0 !important;
+    display: block !important;
+  }
+
+  .cheatsheet-modal {
+    max-width: none !important;
+    max-height: none !important;
+    overflow: visible !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    background: #FFFFFF !important;
+  }
+
+  .cheatsheet-body {
+    border: 2px solid #000000 !important;
+    padding: 10px !important;
+  }
+
+  .cs-card {
+    break-inside: avoid;
+    background: #FFFFFF !important;
+  }
+}
