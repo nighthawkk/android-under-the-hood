@@ -1,8 +1,8 @@
-# Android Unboxed 3D — Exploded Android Internals Atlas
+# Android: Under the Hood — Interactive 3D Internals Atlas
 
 An interactive **3D exploded atlas** teaching **Android 14–16 AOSP internals** from physical silicon up through the GKI Linux Kernel, Stable AIDL HALs, ART Runtime, Android Framework, and sandboxed Apps — with a **one-click Style Toggle** between **Manga Ink Edition** (`+Red` / `Pure B&W`) and **Full-Color 3D Comic Edition**.
 
-- **Live GitHub Pages Site:** https://nighthawkk.github.io/android-unboxed-3d/
+- **Live GitHub Pages Site:** https://nighthawkk.github.io/android-under-the-hood/
 
 ## Key Features
 

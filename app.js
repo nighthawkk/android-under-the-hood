@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Android Unboxed: Manga 3D — Inked 3D Engine, Zoom Controls & Screentone Art
+   Android: Under the Hood — Interactive 3D Engine, Zoom & Dual-Theme Art
    ========================================================================== */
 
 (function () {

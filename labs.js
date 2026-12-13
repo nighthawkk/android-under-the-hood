@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Android Unboxed: Manga 3D — Guided Story Mode, Break Android! Simulators,
+   Android: Under the Hood — Guided Story Mode, Break Android! Simulators,
    and Printable / Exportable 1-Page Study Cheat-Sheet (100% English-Only)
    ========================================================================== */
 
@@ -570,9 +570,9 @@
   }
 
   /* ========================================================================
-     3. PRINTABLE & EXPORTABLE 1-PAGE MANGA STUDY CHEAT-SHEET
+     3. PRINTABLE & EXPORTABLE 1-PAGE STUDY CHEAT-SHEET
      ======================================================================== */
-  const CHEATSHEET_MD = `# Android Internals — 1-Page Manga Study Cheat-Sheet (Android 14–16 AOSP)
+  const CHEATSHEET_MD = `# Android: Under the Hood — 1-Page Study Cheat-Sheet (Android 14–16 AOSP)
 
 ## 1. The 5-Layer Android Stack (Top -> Bottom)
 - **Deck 05 · User Apps & APK**: APK/AAB, AndroidManifest.xml (Binary XML), classes.dex (D8/R8), resources.arsc (AAPT2), 4 Components, Linux UID (u0_a*) + SELinux untrusted_app + Scoped Storage FUSE.
@@ -630,7 +630,7 @@
     el.cheatsheetBody.innerHTML = `
       <div class="cs-print-header">
         <div>
-          <div class="cs-kicker">ANDROID UNBOXED: MANGA 3D · 1-PAGE TECHNICAL REFERENCE</div>
+          <div class="cs-kicker">ANDROID: UNDER THE HOOD · 1-PAGE TECHNICAL REFERENCE</div>
           <h3 class="cs-title">Android 14–16 Internals Study Cheat-Sheet</h3>
         </div>
         <div class="cs-progress-stamp">
@@ -939,7 +939,7 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
-        a.download = "android-internals-manga-cheatsheet.md";
+        a.download = "android-under-the-hood-cheatsheet.md";
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
