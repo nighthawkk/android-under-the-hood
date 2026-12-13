@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Android: Under the Hood — Unified Series Hub (Vol. 01–03)</title>
+  <meta name="description" content="Unified Tankobon Bookshelf for Android: Under the Hood — browse Vol. 01 Internals, Vol. 02 Security Research, and Vol. 03 Performance & Perfetto, track progress across 144 modules, search globally, and follow role-based study tracks." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%230D0D0D' stroke='%23D90429' stroke-width='5'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='Impact,sans-serif' font-size='20' fill='%23FFFFFF'%3EHUB%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <div class="manga-root" id="manga-root">
+    <div class="manga-page-frame">
+      <header class="manga-masthead">
+        <div class="masthead-top">
+          <div class="brand-lockup">
+            <div class="volume-spine" aria-label="Android Under the Hood Complete 3-Volume Trilogy">
+              <span class="vol-vert"><span>S</span><span>E</span><span>T</span></span>
+              <span class="vol-num">03</span>
+            </div>
+            <div class="brand-titles">
+              <div class="brand-kicker">UNIFIED TANKOBON BOOKSHELF &middot; 144 MODULES &middot; 12 LABS &middot; 18 ARENA CASES</div>
+              <h1>Android: Under the Hood <span class="title-accent" id="brand-title-badge">SERIES HUB</span></h1>
+              <p class="brand-subtitle">One portal across Vol. 01 (Internals), Vol. 02 (Security Research) &amp; Vol. 03 (Performance &amp; Perfetto) — with global search &amp; role tracks</p>
+            </div>
+          </div>
+
+          <div class="masthead-stats">
+            <div class="ink-stat">
+              <span class="stat-kicker">MODULES</span>
+              <span class="stat-value" id="hub-total-modules">0/144</span>
+            </div>
+            <div class="ink-stat">
+              <span class="stat-kicker">QUIZZES</span>
+              <span class="stat-value" id="hub-total-quizzes">0/36</span>
+            </div>
+            <div class="ink-stat rank-stat">
+              <span class="stat-kicker">ARENA</span>
+              <span id="hub-total-arena">0/18</span>
+            </div>
+          </div>
+
+          <div class="masthead-actions">
+            <nav class="vol-switcher-group" aria-label="Series volume navigation">
+              <a class="vol-pill-link is-current-vol" href="./" aria-current="page">Series Hub</a>
+              <a class="vol-pill-link" href="../">Vol.01</a>
+              <a class="vol-pill-link" href="../vol2/">Vol.02</a>
+              <a class="vol-pill-link" href="../vol3/">Vol.03</a>
+            </nav>
+            <button type="button" class="manga-btn manga-btn-sm manga-btn-theme" id="btn-theme-style" aria-pressed="false">Style: Manga</button>
+            <button type="button" class="manga-btn manga-btn-sm" id="btn-ink-mode">Ink: +Red</button>
+          </div>
+        </div>
+      </header>
+
+      <main style="display:flex;flex-direction:column;gap:16px;padding:14px;">
+        <!-- Section 1: Complete 3-Volume Tankobon Bookshelf -->
+        <section class="manga-panel" style="padding:14px;" aria-labelledby="hub-shelf-title">
+          <div class="stage-header-bar" style="margin-bottom:12px;">
+            <div class="stage-title-wrap">
+              <span class="chapter-stamp">COMPLETE 3-VOLUME TRILOGY</span>
+              <h2 class="stage-title" id="hub-shelf-title">Choose Your Interactive 3D Volume &amp; Offline PDFs</h2>
+            </div>
+          </div>
+          <div class="hub-grid-3" id="hub-volumes-grid"></div>
+        </section>
+
+        <!-- Section 2: Role-Based Study Tracks -->
+        <section class="manga-panel" style="padding:14px;" aria-labelledby="hub-tracks-title">
+          <div class="stage-header-bar" style="margin-bottom:12px;">
+            <div class="stage-title-wrap">
+              <span class="chapter-stamp">CURATED ROADMAPS</span>
+              <h2 class="stage-title" id="hub-tracks-title">Role-Based Study Tracks (Click Any Step to Deep-Link Into 3D)</h2>
+            </div>
+          </div>
+          <div class="hub-tracks-grid" id="hub-tracks-grid"></div>
+        </section>
+
+        <!-- Section 3: Unified Cross-Volume Global Search -->
+        <section class="manga-panel" style="padding:14px;" aria-labelledby="hub-search-title">
+          <div class="stage-header-bar" style="margin-bottom:12px;">
+            <div class="stage-title-wrap">
+              <span class="chapter-stamp">GLOBAL CROSS-VOLUME INDEX</span>
+              <h2 class="stage-title" id="hub-search-title">Search All 144 Modules &amp; 15 Live Traces</h2>
+            </div>
+          </div>
+
+          <div class="modal-search-row" style="margin-bottom:8px;">
+            <label for="hub-search-input" class="sr-only">Search across all 3 volumes</label>
+            <input type="search" id="hub-search-input" class="index-search-input" placeholder="Search Binder, SELinux, ARMv9 MTE, StrongBox, Perfetto, EAS, Baseline Profile, Doze, WebView..." autocomplete="off" />
+          </div>
+
+          <div class="sim-preset-row" id="hub-filter-row" style="margin-bottom:10px;">
+            <button type="button" class="mini-pill is-active" data-hub-vol="all">All Volumes (159)</button>
+            <button type="button" class="mini-pill" data-hub-vol="vol1">Vol. 01 · Internals (53)</button>
+            <button type="button" class="mini-pill" data-hub-vol="vol2">Vol. 02 · Security (53)</button>
+            <button type="button" class="mini-pill" data-hub-vol="vol3">Vol. 03 · Performance (53)</button>
+          </div>
+
+          <div class="modal-search-meta" id="hub-search-meta" style="margin-bottom:10px;"></div>
+          <div class="hub-search-results" id="hub-search-results"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="catalog.js"></script>
+  <script src="hub.js"></script>
+</body>
+</html>

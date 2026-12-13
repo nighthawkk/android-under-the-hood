@@ -3470,3 +3470,402 @@ body {
     background: #FFFFFF !important;
   }
 }
+
+/* ---------- Spot-the-Bug Arena & Manga Certificate ---------- */
+.arena-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+  gap: 14px;
+  align-items: start;
+}
+
+.arena-code-frame {
+  border: 2.5px solid var(--ink);
+  background: #101216;
+  color: #F4F4F5;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  box-shadow: 4px 4px 0 var(--ink);
+  overflow-x: auto;
+}
+
+.arena-code-line {
+  appearance: none;
+  width: 100%;
+  text-align: left;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 5px 8px;
+  border: 2px solid transparent;
+  background: transparent;
+  color: #F4F4F5;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.45;
+  cursor: pointer;
+  transition: background 0.12s ease, border-color 0.12s ease;
+}
+
+.arena-code-line:hover {
+  background: rgba(255, 255, 255, 0.11);
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.arena-code-line.is-bug-hit {
+  background: #D90429;
+  color: #FFFFFF;
+  border-color: #FFFFFF;
+  font-weight: 800;
+}
+
+.arena-code-line.is-wrong-line {
+  background: rgba(245, 158, 11, 0.25);
+  border-color: #F59E0B;
+}
+
+.arena-ln {
+  flex: 0 0 22px;
+  color: #9CA3AF;
+  user-select: none;
+  font-weight: 800;
+}
+
+.arena-code-line.is-bug-hit .arena-ln {
+  color: #FFE4E6;
+}
+
+.arena-src {
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: inherit;
+}
+
+.arena-step-box {
+  border: 2.5px solid var(--ink);
+  background: var(--paper);
+  padding: 10px 12px;
+  margin-bottom: 10px;
+}
+
+.arena-step-kicker {
+  display: inline-block;
+  background: var(--ink);
+  color: var(--pure-white);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 900;
+  padding: 2px 7px;
+  letter-spacing: 0.05em;
+  margin-bottom: 8px;
+}
+
+.arena-step-note {
+  margin: 0 0 8px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--ink-mid);
+}
+
+.arena-opt-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.arena-opt-btn {
+  appearance: none;
+  width: 100%;
+  text-align: left;
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 8px 10px;
+  border: 2.5px solid var(--ink);
+  background: var(--pure-white);
+  color: var(--ink);
+  font-size: 0.84rem;
+  font-weight: 800;
+  line-height: 1.35;
+  cursor: pointer;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.arena-opt-btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.arena-opt-btn.is-correct {
+  background: #0D0D0D;
+  color: #FFFFFF;
+  border-color: #16A34A;
+}
+
+.arena-opt-btn.is-wrong {
+  background: #FFF1F2;
+  border-color: #D90429;
+  color: #9F1239;
+}
+
+.arena-opt-letter {
+  flex: 0 0 22px;
+  height: 22px;
+  border: 2px solid currentColor;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 900;
+}
+
+.arena-adb-row {
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1.5px dashed currentColor;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+.arena-nav-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.arena-pill-solved {
+  border-style: solid;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.arena-cert-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.arena-cert-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.arena-cert-input-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  flex: 1 1 320px;
+}
+
+.arena-cert-canvas-box {
+  border: 2.5px solid var(--ink);
+  background: var(--paper-tone);
+  padding: 10px;
+  display: flex;
+  justify-content: center;
+}
+
+#arena-cert-canvas {
+  width: 100%;
+  max-width: 780px;
+  height: auto;
+  border: 2px solid var(--ink);
+  box-shadow: 5px 5px 0 var(--ink);
+  background: #FFFFFF;
+}
+
+/* ---------- Volume Switcher Strip ---------- */
+.vol-switcher-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  padding: 2px;
+  border: 2px solid var(--ink);
+  background: var(--paper-tone);
+}
+
+.vol-pill-link {
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 900;
+  padding: 4px 8px;
+  border: 2px solid transparent;
+  color: var(--ink);
+  background: transparent;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.vol-pill-link:hover {
+  background: var(--pure-white);
+  border-color: var(--ink);
+}
+
+.vol-pill-link.is-current-vol {
+  background: var(--spot);
+  color: var(--spot-ink);
+  border-color: var(--ink);
+}
+
+/* ---------- Unified Series Hub (/hub/) ---------- */
+.hub-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.hub-vol-card {
+  border: 3px solid var(--ink);
+  background: var(--pure-white);
+  box-shadow: 5px 5px 0 var(--ink);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.hub-vol-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.hub-vol-badge {
+  background: var(--ink);
+  color: var(--pure-white);
+  font-family: var(--font-manga);
+  font-size: 0.95rem;
+  padding: 3px 9px;
+  letter-spacing: 0.06em;
+  border: 2px solid var(--ink);
+}
+
+.hub-vol-badge.is-red {
+  background: var(--spot);
+  color: var(--spot-ink);
+}
+
+.hub-vol-title {
+  margin: 0;
+  font-family: var(--font-manga);
+  font-size: 1.35rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+
+.hub-vol-desc {
+  margin: 0;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--ink-mid);
+  line-height: 1.45;
+}
+
+.hub-stat-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.hub-stat-chip {
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  padding: 5px 6px;
+  text-align: center;
+}
+
+.hub-stat-chip small {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 900;
+  color: var(--ink-soft);
+}
+
+.hub-stat-chip strong {
+  font-family: var(--font-manga);
+  font-size: 1.05rem;
+  color: var(--ink);
+}
+
+.hub-vol-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+}
+
+.hub-tracks-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.hub-track-card {
+  border: 2.5px solid var(--ink);
+  background: var(--pure-white);
+  box-shadow: 4px 4px 0 var(--ink);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hub-track-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.hub-search-results {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  max-height: 400px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.hub-result-card {
+  text-decoration: none;
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  background: var(--pure-white);
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.hub-result-card:hover {
+  background: var(--paper);
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+@media (max-width: 960px) {
+  .arena-grid,
+  .hub-grid-3,
+  .hub-tracks-grid,
+  .hub-search-results {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+

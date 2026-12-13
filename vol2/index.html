@@ -38,14 +38,20 @@
           </div>
 
           <div class="masthead-actions">
-            <a class="manga-btn manga-btn-sm" id="btn-switch-vol1" href="../" title="Switch back to Vol. 01: Android Internals">
-              &larr; Vol. 01: Internals
-            </a>
+            <nav class="vol-switcher-group" aria-label="Series volume navigation">
+              <a class="vol-pill-link" id="btn-series-hub" href="../hub/" title="Open Unified Series Hub, Global Search &amp; Study Tracks">Series Hub</a>
+              <a class="vol-pill-link" id="btn-switch-vol1" href="../">Vol.01</a>
+              <a class="vol-pill-link is-current-vol" href="./" aria-current="page">Vol.02</a>
+              <a class="vol-pill-link" id="btn-switch-vol3" href="../vol3/">Vol.03</a>
+            </nav>
             <button type="button" class="manga-btn manga-btn-sm manga-btn-cta" id="btn-story-mode">
               Story Mode
             </button>
             <button type="button" class="manga-btn manga-btn-sm manga-btn-spot" id="btn-break-lab">
               Audit Labs!
+            </button>
+            <button type="button" class="manga-btn manga-btn-sm manga-btn-cta" id="btn-arena-lab">
+              Bug-Hunt CTF <span data-arena-badge>0/6</span>
             </button>
             <button type="button" class="manga-btn manga-btn-sm" id="btn-cheatsheet">
               Cheat-Sheet
@@ -76,6 +82,9 @@
 
       <!-- Interactive Security Audit & Mitigation Simulators Panel -->
       <section class="break-lab-panel" id="break-lab-panel" aria-label="Android Security Audit Simulators" hidden></section>
+
+      <!-- Interactive Security Bug-Hunt CTF Arena + Manga Certificate -->
+      <section class="break-lab-panel" id="arena-panel" aria-label="Security Bug-Hunt CTF Arena" hidden></section>
 
       <!-- Main 2-Column Spread -->
       <main class="manga-spread">
@@ -322,5 +331,6 @@
   <script src="data.js"></script>
   <script src="../app.js"></script>
   <script src="labs.js"></script>
+  <script src="../arena.js"></script>
 </body>
 </html>

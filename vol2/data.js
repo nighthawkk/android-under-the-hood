@@ -6,6 +6,7 @@
 
 window.ANDROID_MANGA_DATA = {
   volumeConfig: {
+    volumeKey: "vol2",
     storageKey: "android_uth_vol2_security_v1",
     brandKickerManga: "VOL. 02 · ANDROID SECURITY RESEARCH ATLAS",
     brandKickerColor: "VOL. 02 · FULL-COLOR 3D SECURITY RESEARCH ATLAS",

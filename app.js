@@ -674,7 +674,13 @@
       "sec-bug": `<ellipse cx="11" cy="12" rx="4.5" ry="5.5" fill="${spot}" ${stroke}/><circle cx="11" cy="5.5" r="2" fill="${cDark}" ${stroke}/><line x1="4" y1="9" x2="7" y2="10" ${stroke}/><line x1="18" y1="9" x2="15" y2="10" ${stroke}/><line x1="4" y1="14" x2="7" y2="13.5" ${stroke}/><line x1="18" y1="14" x2="15" y2="13.5" ${stroke}/>`,
       "sec-hook": `<circle cx="11" cy="5.5" r="2.5" fill="${cCyan}" ${stroke}/><path d="M11 8 V14 A3.5 3.5 0 0 1 4.5 14" fill="none" stroke="${spot}" stroke-width="2.4" stroke-linecap="round"/>`,
       "sec-radar": `<circle cx="11" cy="11" r="8" fill="${isColor ? "#DBEAFE" : "#FFFFFF"}" ${stroke}/><circle cx="11" cy="11" r="4" fill="none" stroke="${cBlue}" stroke-width="1.5"/><line x1="11" y1="11" x2="16.5" y2="6.5" stroke="${spot}" stroke-width="2.2" stroke-linecap="round"/>`,
-      "sec-vault": `<rect x="3" y="4" width="16" height="14" rx="2" fill="${cDark}" ${stroke}/><circle cx="11" cy="11" r="4" fill="${tone}" ${stroke}/><circle cx="11" cy="11" r="1.4" fill="${cDark}"/>`
+      "sec-vault": `<rect x="3" y="4" width="16" height="14" rx="2" fill="${cDark}" ${stroke}/><circle cx="11" cy="11" r="4" fill="${tone}" ${stroke}/><circle cx="11" cy="11" r="1.4" fill="${cDark}"/>`,
+      "perf-flame": `<path d="M11 2 C14.5 6 17 8.8 17 13 A6 6 0 0 1 5 13 C5 9.8 6.8 7.5 8.5 6 C8.5 8 9.6 9 10.6 9 C9.8 6.8 10.2 4.3 11 2 Z" fill="${spot}" ${stroke}/><path d="M11 10.5 C12.8 12.2 13.5 13.8 13.5 15.2 A2.5 2.5 0 0 1 8.5 15.2 C8.5 13.6 9.5 12 11 10.5 Z" fill="${tone}"/>`,
+      "perf-battery": `<rect x="3" y="6" width="14.5" height="10" rx="1.8" fill="${cGreen}" ${stroke}/><rect x="17.5" y="9" width="2.2" height="4" fill="${cDark}"/><polygon points="11.5,7.5 8.2,11.5 10.8,11.5 9.5,14.8 13.4,10.5 10.8,10.5" fill="${tone}"/>`,
+      "perf-clock": `<circle cx="11" cy="11" r="8" fill="${isColor ? "#FEF3C7" : "#FFFFFF"}" ${stroke}/><polyline points="11,6 11,11 15,13" fill="none" stroke="${spot}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`,
+      "perf-therm": `<rect x="8.5" y="2.5" width="5" height="11.5" rx="2.5" fill="${isColor ? "#FFFFFF" : "#FFFFFF"}" ${stroke}/><circle cx="11" cy="15.5" r="3.8" fill="${spot}" ${stroke}/><line x1="11" y1="6.5" x2="11" y2="14" stroke="${spot}" stroke-width="2.2" stroke-linecap="round"/>`,
+      "perf-cpu": `<rect x="5" y="5" width="12" height="12" rx="1.5" fill="${cBlue}" ${stroke}/><rect x="8" y="8" width="6" height="6" fill="${tone}" ${stroke}/><line x1="8" y1="2" x2="8" y2="5" ${stroke}/><line x1="14" y1="2" x2="14" y2="5" ${stroke}/><line x1="8" y1="17" x2="8" y2="20" ${stroke}/><line x1="14" y1="17" x2="14" y2="20" ${stroke}/><line x1="2" y1="11" x2="5" y2="11" ${stroke}/><line x1="17" y1="11" x2="20" y2="11" ${stroke}/>`,
+      "perf-trace": `<rect x="2.5" y="3.5" width="17" height="15" rx="1.5" fill="${isColor ? "#EFF6FF" : "#FFFFFF"}" ${stroke}/><rect x="4.5" y="6" width="6" height="2.4" fill="${spot}"/><rect x="7" y="10" width="9" height="2.4" fill="${cTeal}"/><rect x="4.5" y="14" width="11" height="2.4" fill="${cDark}"/>`
     };
     const inner = map[id] || map[iconKey] || `<circle cx="11" cy="11" r="7" fill="${cCyan}" ${stroke}/>`;
     return `<span class="chip-icon"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">${inner}</svg></span>`;
@@ -1587,6 +1593,7 @@
       isBootSelected ||
       String(state.selectedId || "").startsWith("kern-") ||
       String(state.selectedId || "").startsWith("sec-kern-") ||
+      String(state.selectedId || "").startsWith("perf-kern-") ||
       String(state.selectedId || "").startsWith("boot-")
     );
 
@@ -2700,10 +2707,32 @@
         rank: getRankTitle()
       };
     },
+    getVisualTheme() {
+      return state.visualTheme;
+    },
     setVisualTheme(theme) {
       state.visualTheme = theme === "color" ? "color" : "manga";
       saveProgress();
       renderAll();
+    },
+    focusPartById(partId, opts = {}) {
+      if (!partId) return false;
+      if (ITEMS_BY_ID.has(partId)) {
+        const target = ITEMS_BY_ID.get(partId);
+        goToMode(target.modeIndex, {
+          hwFocus: target.modeIndex === 1 ? (target.focusId || "all") : "all",
+          stackFocus: target.modeIndex === 2 ? (target.focusId || "all") : "all",
+          selectedId: target.id,
+          sfx: opts.sfx || (target.isBootStep ? "BOOT!" : "SHING! FOCUS!")
+        });
+        return true;
+      }
+      const traceMatch = Array.isArray(DATA.traces) && DATA.traces.find((t) => t.id === partId);
+      if (traceMatch) {
+        goToMode(3, { traceId: traceMatch.id, sfx: opts.sfx || "ZAP! TRACE!" });
+        return true;
+      }
+      return false;
     },
     resetProgress() {
       state.discovered = new Set([DATA.modes[0].defaultPartId]);
@@ -2715,5 +2744,19 @@
     }
   };
 
-  renderAll();
+  /* ---------- Apply Optional Deep-Link Query Parameters (?focus=, ?trace=) ---------- */
+  try {
+    const params = new URLSearchParams(window.location.search || "");
+    const focusParam = params.get("focus");
+    const traceParam = params.get("trace");
+    if (traceParam && Array.isArray(DATA.traces) && DATA.traces.some((t) => t.id === traceParam)) {
+      goToMode(3, { traceId: traceParam, sfx: "ZAP! TRACE!" });
+    } else if (focusParam && ITEMS_BY_ID.has(focusParam)) {
+      window.ANDROID_MANGA_API.focusPartById(focusParam, { sfx: "FOCUS!" });
+    } else {
+      renderAll();
+    }
+  } catch (_) {
+    renderAll();
+  }
 })();

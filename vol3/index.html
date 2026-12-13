@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Android: Under the Hood (Vol. 03) — Performance &amp; Perfetto Atlas</title>
+  <meta name="description" content="Android: Under the Hood Vol. 03 — Interactive 3D Android 14-16 performance atlas covering Cold-Start TTID, Baseline Profiles, 120 Hz RenderThread/Vulkan, EAS/uclamp, ADPF, Doze/WakeLocks, ThermalHAL, ODPM power rails, and Perfetto." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%230D0D0D' stroke='%23D90429' stroke-width='5'/%3E%3Cpolygon points='35,10 17,36 31,36 27,54 47,26 33,26' fill='%23D90429' stroke='%23FFFFFF' stroke-width='2.5'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <div class="manga-root" id="manga-root">
+    <div class="manga-page-frame">
+      <!-- Top Tankobon Vol. 03 Performance Masthead -->
+      <header class="manga-masthead">
+        <div class="masthead-top">
+          <div class="brand-lockup">
+            <div class="volume-spine" aria-label="Volume 03 Android Performance and Perfetto Edition">
+              <span class="vol-vert"><span>V</span><span>O</span><span>L</span></span>
+              <span class="vol-num">03</span>
+            </div>
+            <div class="brand-titles">
+              <div class="brand-kicker" id="brand-kicker">VOL. 03 &middot; ANDROID PERFORMANCE &amp; PERFETTO ATLAS</div>
+              <h1>Android: Under the Hood <span class="title-accent" id="brand-title-badge">MANGA</span></h1>
+              <p class="brand-subtitle">Vol. 03 Performance Edition — Master Cold Start, 120 Hz RenderThread, EAS/uclamp, Battery/Doze &amp; Perfetto in 3D</p>
+            </div>
+          </div>
+
+          <div class="masthead-stats">
+            <div class="ink-stat" id="discovery-counter" aria-live="polite">
+              <span class="stat-kicker">PROFILED</span>
+              <span class="stat-value" id="discovery-value">0/48</span>
+            </div>
+            <div class="ink-stat rank-stat" id="rank-badge">
+              <span class="stat-kicker">RANK:</span>
+              <span id="rank-value">TRACE ROOKIE</span>
+            </div>
+          </div>
+
+          <div class="masthead-actions">
+            <nav class="vol-switcher-group" aria-label="Series volume navigation">
+              <a class="vol-pill-link" id="btn-series-hub" href="../hub/" title="Open Unified Series Hub, Global Search &amp; Study Tracks">Series Hub</a>
+              <a class="vol-pill-link" id="btn-switch-vol1" href="../">Vol.01</a>
+              <a class="vol-pill-link" id="btn-switch-vol2" href="../vol2/">Vol.02</a>
+              <a class="vol-pill-link is-current-vol" href="./" aria-current="page">Vol.03</a>
+            </nav>
+            <button type="button" class="manga-btn manga-btn-sm manga-btn-cta" id="btn-story-mode">
+              Story Mode
+            </button>
+            <button type="button" class="manga-btn manga-btn-sm manga-btn-spot" id="btn-break-lab">
+              Perf Labs!
+            </button>
+            <button type="button" class="manga-btn manga-btn-sm manga-btn-cta" id="btn-arena-lab">
+              Triage Arena <span data-arena-badge>0/6</span>
+            </button>
+            <button type="button" class="manga-btn manga-btn-sm" id="btn-cheatsheet">
+              Cheat-Sheet
+            </button>
+            <a class="manga-btn manga-btn-sm" id="btn-download-manga-pdf" href="../downloads/android-under-the-hood-vol3-perf-manga.pdf" download="android-under-the-hood-vol3-perf-manga.pdf" title="Download Vol. 03 8-page Performance Manga Comic + 1-Page Perf Cheat-Sheet PDF">
+              Vol.03 PDF
+            </a>
+            <button type="button" class="manga-btn manga-btn-sm manga-btn-theme" id="btn-theme-style" aria-pressed="false" title="Switch between Manga Ink Edition and Full-Color 3D Comic Edition">
+              Style: Manga
+            </button>
+            <button type="button" class="manga-btn manga-btn-sm" id="btn-ink-mode" title="Toggle Shonen Crimson Spot-Ink vs Pure B&amp;W Tankobon">
+              Ink: +Red
+            </button>
+            <button type="button" class="manga-btn manga-btn-sm" id="btn-stack-map">
+              Index &amp; Search
+            </button>
+            <button type="button" class="manga-btn manga-btn-sm" id="btn-reassemble">
+              Reset View
+            </button>
+          </div>
+        </div>
+
+        <nav class="chapter-nav" id="mode-nav" aria-label="Vol. 03 Performance 3D chapters"></nav>
+      </header>
+
+      <!-- Guided 10-Scene Performance Story Mode Bar -->
+      <section class="story-mode-bar" id="story-mode-bar" aria-label="Guided Performance Story Mode" hidden></section>
+
+      <!-- Interactive Performance & Battery Simulators Panel -->
+      <section class="break-lab-panel" id="break-lab-panel" aria-label="Android Performance Simulators" hidden></section>
+
+      <!-- Spot-the-Bug & Incident Triage Arena + Manga Certificate -->
+      <section class="break-lab-panel" id="arena-panel" aria-label="Performance Triage Arena" hidden></section>
+
+      <!-- Main 2-Column Spread -->
+      <main class="manga-spread">
+        <section class="manga-panel stage-panel" id="stage-panel" aria-labelledby="stage-title">
+          <div class="stage-header-bar">
+            <div class="stage-title-wrap">
+              <span class="chapter-stamp" id="stage-depth-tag">VOL.03 &middot; CH.00 TELEMETRY</span>
+              <h2 class="stage-title" id="stage-title">Ch.00 &middot; Real-Time Performance &amp; Power Envelope</h2>
+            </div>
+            <div class="stage-header-right">
+              <span class="page-folio" id="page-folio">P.01</span>
+              <button type="button" class="manga-btn manga-btn-sm" id="btn-prev-mode">
+                &larr; Prev Ch.
+              </button>
+            </div>
+          </div>
+
+          <div class="manga-narration-strip">
+            <span class="narration-badge">TRACE</span>
+            <span id="stage-narrator-text"></span>
+          </div>
+
+          <div class="controls-3d-bar" id="controls-3d-bar"></div>
+
+          <div class="viewport-3d" id="viewport-3d" aria-label="Interactive 3D performance architecture exploded view">
+            <div class="speedline-backdrop" aria-hidden="true"></div>
+            <div class="manga-corner-stamp" id="viewport-arc-stamp" aria-hidden="true">VOL.03 &middot; TELEMETRY</div>
+            <div class="scene-scaler" id="scene-scaler">
+              <div class="scene-rig" id="scene-rig"></div>
+            </div>
+            <div class="callout-overlay" id="callout-overlay">
+              <svg class="callout-svg" id="callout-svg" aria-hidden="true"></svg>
+              <div id="callout-clouds"></div>
+            </div>
+            <div class="mobile-callout-pill" id="mobile-callout-pill"></div>
+            <div class="viewport-drag-hint" id="viewport-drag-hint">Drag to spin &middot; Scroll or +/- to zoom &middot; Click perf modules!</div>
+            <div class="viewport-zoom-hud" aria-label="Quick 3D zoom controls">
+              <button type="button" class="zoom-step-btn" id="hud-zoom-out" aria-label="Zoom out">&minus;</button>
+              <span class="viewport-zoom-pct" id="hud-zoom-pct">100%</span>
+              <button type="button" class="zoom-step-btn" id="hud-zoom-in" aria-label="Zoom in">+</button>
+              <button type="button" class="zoom-step-btn zoom-reset-btn" id="hud-zoom-reset" aria-label="Reset zoom and camera" title="Reset view">1:1</button>
+            </div>
+            <div class="sfx-layer" id="sfx-layer" aria-hidden="true"></div>
+          </div>
+
+          <div class="boot-relay-strip" id="boot-relay-strip" hidden></div>
+
+          <div class="stage-footer-bar">
+            <span class="stage-hint" id="stage-hint">
+              Tip: Peel any deck to inspect Cold Start TTID, RenderThread, ART Baseline Profiles, EAS/uclamp, Doze, or ODPM power rails!
+            </span>
+            <button type="button" class="manga-btn manga-btn-cta" id="btn-primary-cta">
+              TRACE! EXPLODE PERF SILICON &rarr;
+            </button>
+          </div>
+        </section>
+
+        <!-- Right Panel: Progressive Performance Inspector -->
+        <aside class="manga-panel inspector-panel" id="inspector-panel" aria-live="polite">
+          <div class="inspector-header">
+            <span class="inspector-badge" id="inspector-badge">VOL.03 &middot; OVERVIEW</span>
+            <span class="inspector-status" id="inspector-status">READ</span>
+          </div>
+
+          <h2 class="inspector-title" id="inspector-title">The 3 Performance Budgets</h2>
+
+          <div class="narrator-caption-box" id="inspector-narrator"></div>
+
+          <div class="manga-speech-balloon">
+            <div class="balloon-kicker" id="cloud-kicker">PERF SENSEI SAYS:</div>
+            <p class="balloon-copy" id="inspector-cloud"></p>
+          </div>
+
+          <div class="inspector-tabs" id="inspector-tabs" role="tablist" aria-label="Performance inspector sections">
+            <button type="button" class="inspector-tab is-active" id="tab-btn-internals" role="tab" aria-selected="true" aria-controls="tab-panel-internals" data-inspector-tab="internals">
+              PERF &amp; POWER
+            </button>
+            <button type="button" class="inspector-tab" id="tab-btn-aosp" role="tab" aria-selected="false" aria-controls="tab-panel-aosp" data-inspector-tab="aosp">
+              AOSP &amp; PERFETTO
+            </button>
+            <button type="button" class="inspector-tab" id="tab-btn-quiz" role="tab" aria-selected="false" aria-controls="tab-panel-quiz" data-inspector-tab="quiz">
+              QUIZ <span class="tab-pill-count" id="quiz-tab-count">0/3</span>
+            </button>
+          </div>
+
+          <div class="inspector-tab-panel" id="tab-panel-internals" role="tabpanel" aria-labelledby="tab-btn-internals">
+            <section class="hood-box" aria-label="Performance internals breakdown">
+              <h3 class="hood-heading">PERFORMANCE ARCHITECTURE (ANDROID 14-16)</h3>
+              <ul class="internals-list" id="inspector-internals"></ul>
+            </section>
+
+            <section class="hood-box" aria-label="Key budgets and metrics">
+              <h3 class="hood-heading">KEY BUDGETS &amp; METRICS</h3>
+              <div class="specs-grid" id="inspector-specs"></div>
+            </section>
+
+            <section class="hood-box" aria-label="Execution pipeline">
+              <h3 class="hood-heading">EXECUTION &amp; POWER PIPELINE</h3>
+              <div class="flow-strip" id="inspector-flow"></div>
+            </section>
+
+            <section class="hood-box" id="glossary-box" aria-label="Performance glossary" hidden>
+              <h3 class="hood-heading">KEY PERF TERMS</h3>
+              <div class="glossary-list" id="inspector-terms"></div>
+            </section>
+
+            <div class="protip-box">
+              <span class="protip-kicker">PERF ENGINEER'S FIELD NOTE</span>
+              <p id="inspector-protip"></p>
+            </div>
+          </div>
+
+          <div class="inspector-tab-panel" id="tab-panel-aosp" role="tabpanel" aria-labelledby="tab-btn-aosp" hidden>
+            <section class="hood-box" aria-label="AOSP and kernel paths">
+              <h3 class="hood-heading">REAL AOSP &amp; KERNEL SOURCE PATHS</h3>
+              <div class="aosp-paths-list" id="inspector-aosp-paths"></div>
+            </section>
+
+            <section class="hood-box" aria-label="Perfetto and ADB profiling commands">
+              <h3 class="hood-heading">PERFETTO &amp; ADB PROFILING COMMANDS</h3>
+              <div class="adb-lab-list" id="inspector-adb-commands"></div>
+            </section>
+          </div>
+
+          <div class="inspector-tab-panel" id="tab-panel-quiz" role="tabpanel" aria-labelledby="tab-btn-quiz" hidden>
+            <section class="quiz-box" id="quiz-box" aria-label="Performance mastery quiz"></section>
+          </div>
+        </aside>
+      </main>
+    </div>
+
+    <!-- Searchable Performance Index Modal -->
+    <div class="stack-modal-backdrop" id="stack-modal-backdrop" hidden>
+      <div class="stack-modal" id="stack-modal" role="dialog" aria-modal="true" aria-labelledby="stack-modal-title">
+        <div class="modal-head">
+          <div>
+            <span class="modal-kicker">VOL. 03 INDEX &middot; PERFORMANCE DIRECTORY</span>
+            <h2 id="stack-modal-title">Android: Under the Hood (Vol. 03) — Performance Index</h2>
+          </div>
+          <button type="button" class="manga-btn manga-btn-sm manga-btn-spot" id="btn-close-modal" aria-label="Close performance index">
+            Close &times;
+          </button>
+        </div>
+
+        <p class="modal-lead">
+          Search across all 48 performance modules, 8 Cold-Start stages, AOSP paths, and Perfetto/ADB commands — or jump straight into any tier.
+        </p>
+
+        <div class="modal-search-row">
+          <label for="index-search-input" class="sr-only">Search 48 performance modules</label>
+          <input type="search" id="index-search-input" class="index-search-input" placeholder="Search Perfetto, EAS, uclamp, Baseline Profile, Doze, Thermal, RenderThread..." autocomplete="off" />
+          <button type="button" class="manga-btn manga-btn-sm" id="btn-clear-search" hidden>Clear</button>
+        </div>
+        <div class="modal-search-meta" id="modal-search-meta"></div>
+
+        <div class="modal-progress-bar">
+          <span class="modal-progress-meta" id="modal-progress-meta">Vol. 03 Saved locally: 1/48 profiled</span>
+          <button type="button" class="manga-btn manga-btn-sm" id="btn-reset-progress">Reset Saved Progress</button>
+        </div>
+
+        <div class="stack-cutaway-list" id="stack-cutaway-list"></div>
+      </div>
+    </div>
+
+    <!-- Printable & Exportable 1-Page Performance Cheat-Sheet Modal -->
+    <div class="stack-modal-backdrop cheatsheet-backdrop" id="cheatsheet-modal-backdrop" hidden>
+      <div class="stack-modal cheatsheet-modal" id="cheatsheet-modal" role="dialog" aria-modal="true" aria-labelledby="cheatsheet-modal-title">
+        <div class="modal-head cheatsheet-no-print">
+          <div>
+            <span class="modal-kicker">VOL. 03 PERF REFERENCE &middot; 1-PAGE EDITION</span>
+            <h2 id="cheatsheet-modal-title">Android Performance &amp; Perfetto — Study Cheat-Sheet</h2>
+          </div>
+          <div class="cheatsheet-actions">
+            <a class="manga-btn manga-btn-sm manga-btn-cta" id="btn-modal-manga-pdf" href="../downloads/android-under-the-hood-vol3-perf-manga.pdf" download="android-under-the-hood-vol3-perf-manga.pdf">
+              Vol.03 Comic PDF (8p)
+            </a>
+            <a class="manga-btn manga-btn-sm" id="btn-modal-sheet-pdf" href="../downloads/android-under-the-hood-vol3-perf-cheatsheet.pdf" download="android-under-the-hood-vol3-perf-cheatsheet.pdf">
+              Perf Cheat-Sheet PDF (1p)
+            </a>
+            <button type="button" class="manga-btn manga-btn-sm" id="btn-print-cheatsheet">Print</button>
+            <button type="button" class="manga-btn manga-btn-sm" id="btn-copy-cheatsheet-md">Copy Markdown</button>
+            <button type="button" class="manga-btn manga-btn-sm" id="btn-download-cheatsheet-md">Download .md</button>
+            <button type="button" class="manga-btn manga-btn-sm manga-btn-spot" id="btn-close-cheatsheet" aria-label="Close cheat-sheet">Close &times;</button>
+          </div>
+        </div>
+        <div class="cheatsheet-body" id="cheatsheet-body"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="../app.js"></script>
+  <script src="labs.js"></script>
+  <script src="../arena.js"></script>
+</body>
+</html>
