@@ -298,6 +298,8 @@
     mitCfi: true,
     mitSeccomp: true,
     // Lab 4: Attestation & TLS Pinning
+    attKeyLevel: "strongbox", // "strongbox" | "tee" | "software"
+    attRequireStrongBox: true,
     attLocked: true,
     attGreenAvb: true,
     attServerNonce: true,
@@ -647,16 +649,38 @@
   }
 
   function renderAttestLab() {
-    const strongOk = labState.attLocked && labState.attGreenAvb && labState.attServerNonce;
-    const tlsMitmBlocked = !labState.tlsUserCa || (!labState.tlsReleaseUserCaBug) || labState.tlsPinning;
-    const statusCls = (strongOk && tlsMitmBlocked) ? "sim-status-ok" : "sim-status-crit";
+    const levelMap = {
+      strongbox: { label: "STRONGBOX (2)", short: "StrongBox HSM" },
+      tee: { label: "TRUSTED_ENVIRONMENT (1)", short: "SoC TEE" },
+      software: { label: "SOFTWARE (0)", short: "Software" }
+    };
+    const curLevel = levelMap[labState.attKeyLevel] || levelMap.strongbox;
 
-    let attVerdict = "MEETS_STRONG_INTEGRITY (StrongBox X.509 Chain Verified)";
-    if (!labState.attLocked || !labState.attGreenAvb) {
-      attVerdict = "ATTESTATION FAILED! Bootloader unlocked / Orange AVB state detected in StrongBox KeyDescription.";
+    let attOk = true;
+    let attWarn = false;
+    let attVerdict = "TRUSTED (HTTP 200) — StrongBox X.509 chain verified: attestationSecurityLevel & keyMintSecurityLevel == STRONGBOX (2), RootOfTrust LOCKED/VERIFIED, fresh challenge matched.";
+
+    if (labState.attKeyLevel === "software") {
+      attOk = false;
+      attVerdict = "REJECTED (HTTP 403) — KeyDescription reports SecurityLevel = SOFTWARE (0). Key was not hardware-backed (emulator / software keystore); rejected regardless of policy!";
+    } else if (!labState.attLocked || !labState.attGreenAvb) {
+      attOk = false;
+      attVerdict = `REJECTED (HTTP 403) — ${curLevel.short} KeyDescription RootOfTrust reports unlocked bootloader or ORANGE verifiedBootState!`;
     } else if (!labState.attServerNonce) {
-      attVerdict = "REPLAY VULNERABILITY! Without a single-use server nonce, an attacker can replay a captured attestation cert!";
+      attOk = false;
+      attVerdict = "REPLAY VULNERABILITY! Without verifying a single-use server attestationChallenge nonce, an attacker can replay a captured valid cert chain!";
+    } else if (labState.attRequireStrongBox && labState.attKeyLevel === "tee") {
+      attOk = false;
+      attVerdict = "REJECTED BY BACKEND POLICY (HTTP 403) — Valid TEE key (TRUSTED_ENVIRONMENT = 1) with intact Google cert chain & GREEN boot, BUT rejected because backend policy requires keyMintSecurityLevel == STRONGBOX (2) (blocks silent StrongBox-to-TEE fallback)!";
+    } else if (!labState.attRequireStrongBox && labState.attKeyLevel === "tee") {
+      attOk = true;
+      attWarn = true;
+      attVerdict = "ACCEPTED (TEE FALLBACK) — Valid TRUSTED_ENVIRONMENT (1) X.509 chain verified. Allowed because backend policy permits TEE fallback; switch policy to STRONGBOX ONLY to reject TEE-backed keys.";
     }
+
+    const tlsMitmBlocked = !labState.tlsUserCa || (!labState.tlsReleaseUserCaBug) || labState.tlsPinning;
+    const statusCls = (!attOk || !tlsMitmBlocked) ? "sim-status-crit" : (attWarn ? "sim-status-warn" : "sim-status-ok");
+    const attCls = !attOk ? "sim-status-crit" : (attWarn ? "sim-status-warn" : "sim-status-ok");
 
     let tlsVerdict = "TLS 1.3 VERIFIED (System CA + SPKI Pin Enforced)";
     if (labState.tlsUserCa && labState.tlsReleaseUserCaBug && !labState.tlsPinning) {
@@ -667,16 +691,24 @@
       tlsVerdict = "MITM BLOCKED BY SPKI PIN! Conscrypt rejected mismatched public-key SHA-256 hash (`SSLPeerUnverifiedException`).";
     }
 
+    const asn1Line = `OID 1.3.6.1.4.1.11129.2.1.17 -> attestationSecurityLevel=${curLevel.label} | keyMintSecurityLevel=${curLevel.label} | deviceLocked=${labState.attLocked} | verifiedBootState=${labState.attGreenAvb ? "VERIFIED(0)" : "UNVERIFIED(2)"} | challenge=${labState.attServerNonce ? "FRESH_NONCE" : "MISSING"}`;
+
     return `
       <div class="sim-grid">
         <div class="sim-controls-col">
           <div class="sim-head-row">
             <h3 class="sim-title">Lab 04: Hardware Key Attestation &amp; TLS Pinning</h3>
-            <span class="sim-status ${statusCls}">${(strongOk && tlsMitmBlocked) ? "TRUSTED" : "AUDIT FINDING!"}</span>
+            <span class="sim-status ${statusCls}">${(!attOk || !tlsMitmBlocked) ? "REJECTED / FINDING!" : (attWarn ? "TEE FALLBACK" : "TRUSTED")}</span>
           </div>
           <p class="sim-desc">
-            Test device boot integrity claims and TLS <code>network_security_config.xml</code> settings against a proxy MITM and attestation replay check!
+            Test backend <code>KeyDescription</code> verification — including rejecting a valid <strong>TEE-backed</strong> key when policy requires <strong>StrongBox</strong> — plus TLS <code>network_security_config.xml</code> MITM checks!
           </p>
+          <div class="sim-preset-row" style="margin-bottom:6px;">
+            <button type="button" class="mini-pill ${labState.attKeyLevel === "strongbox" ? "is-active" : ""}" data-att-level="strongbox">Key: STRONGBOX (2)</button>
+            <button type="button" class="mini-pill ${labState.attKeyLevel === "tee" ? "is-active" : ""}" data-att-level="tee">Key: TEE (1)</button>
+            <button type="button" class="mini-pill ${labState.attKeyLevel === "software" ? "is-active" : ""}" data-att-level="software">Key: SOFTWARE (0)</button>
+            <button type="button" class="mini-pill ${labState.attRequireStrongBox ? "is-active" : ""}" data-att-toggle="attRequireStrongBox">Backend Policy: ${labState.attRequireStrongBox ? "STRONGBOX ONLY" : "ALLOW TEE"}</button>
+          </div>
           <div class="sim-preset-row" style="margin-bottom:6px;">
             <button type="button" class="mini-pill ${labState.attLocked ? "is-active" : ""}" data-att-toggle="attLocked">Bootloader Locked: ${labState.attLocked ? "YES" : "NO"}</button>
             <button type="button" class="mini-pill ${labState.attGreenAvb ? "is-active" : ""}" data-att-toggle="attGreenAvb">AVB State: ${labState.attGreenAvb ? "GREEN" : "ORANGE"}</button>
@@ -689,8 +721,11 @@
           </div>
         </div>
         <div class="sim-visual-col">
-          <div class="sim-callout ${strongOk ? "sim-status-ok" : "sim-status-crit"}" style="margin-bottom:6px;">
+          <div class="sim-callout ${attCls}" style="margin-bottom:6px;">
             <strong>ATTESTATION:</strong> ${esc(attVerdict)}
+          </div>
+          <div class="sim-fix-line" style="margin-bottom:6px; font-family: var(--font-mono, monospace); font-size: 0.74rem; word-break: break-word;">
+            <strong>ASN.1 KeyDescription:</strong> ${esc(asn1Line)}
           </div>
           <div class="sim-callout ${tlsMitmBlocked ? "sim-status-ok" : "sim-status-crit"}">
             <strong>TLS HANDSHAKE:</strong> ${esc(tlsVerdict)}
@@ -983,6 +1018,12 @@
       if (mteTog) {
         const key = mteTog.getAttribute("data-mte-toggle");
         labState[key] = !labState[key];
+        renderBreakLab();
+        return;
+      }
+      const attLvl = e.target.closest("[data-att-level]");
+      if (attLvl) {
+        labState.attKeyLevel = attLvl.getAttribute("data-att-level");
         renderBreakLab();
         return;
       }
